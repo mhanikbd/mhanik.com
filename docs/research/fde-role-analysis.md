@@ -1,0 +1,75 @@
+# Forward Deployed Engineering role analysis
+
+**Research date:** 30 December 2026  
+**Purpose:** Separate the working principles of FDE from adjacent delivery leadership, then map what the portfolio can credibly say.
+
+## What the role means now
+
+Across OpenAI, Palantir and FinTech job descriptions, Forward Deployed Engineering is a customer-embedded engineering function. The engineer discovers a consequential workflow with the customer, scopes and designs a solution, builds or materially contributes code, integrates it with real systems/data, deploys it, supports adoption, and feeds reusable patterns and product feedback back into the provider. It is not a synonym for project management, implementation coordination or consulting.
+
+OpenAI's current FDE description includes discovery, technical scoping, system design, building, production rollout, direct coding, adoption, evaluation feedback and reusable playbooks. Palantir's descriptions emphasize customer-embedded problem solving, architecture, data work, custom applications and end-to-end ownership. FinTech examples (Middesk and ClarityPay) add APIs/data integrations, risk and compliance workflows, production AI, evaluation harnesses, operational ownership and reuse across customer engagements. These are role requirements, not evidence that Anik has performed each activity.
+
+## Competency framework
+
+| Competency | Meaning and why it matters | How experienced FDEs show it | Evidence currently available for Anik | Missing proof / portfolio treatment |
+|---|---|---|---|---|
+| Customer discovery | Observe workflows and interview users to define the real job, constraints and success conditions. | Discovery notes, process maps, baseline, users/decision makers and validated problem statement. | Owner describes customer requirements work on bank implementations; public repo shows a digital lending platform problem statement. | Specific interview/workshop scope and artifacts are absent. Describe requirements/discovery contribution with role boundary; request artifact or customer-safe example. |
+| Domain and workflow analysis | Understand operational, regulatory and exception paths, not just screens. | Current/future workflow, roles, exceptions, controls and value hypothesis. | User brief names AML/CFT, sanctions, regulatory reporting and lending. README describes lending lifecycle. | Process maps, modules, decision rules, and personal ownership need confirmation. Show a workflow diagram only from validated details. |
+| Technical scoping and feasibility | Convert a problem to constraints, options, dependencies and a viable increment. | Integration inventory, assumptions, trade-offs, risks and staged plan. | README lists a configuration-driven lending product and user describes solution planning. | Specific decisions/trade-offs attributed to Anik are missing. Phrase as solution planning/collaboration until validated. |
+| Solution / architecture design | Define components, data flow, interfaces, security and failure handling. | Architecture diagrams, ADRs, integration contracts and review decisions. | User reports multi-bank screening architecture and bank integrations; repo gives stack and design outline for lending. | Architecture authorship, scale, protocols, infrastructure and review artefacts are not public. Avoid calling him architect; distinguish team architecture from contribution. |
+| Hands-on software engineering | Implement, test, debug and review production-quality software. | Code, PRs, shipped components, tests and technical decisions. | Public personal repos describe Transcribe Studio (Python/FastAPI/Whisper/FFmpeg) and ReelsMaker (React/WebCodecs); code can be linked as personal work. | Enterprise production code or exact individual contribution to team product is not established. Use project labels and do not infer hands-on enterprise engineering. |
+| Prototyping / proof of concept | Reduce technical or user uncertainty with a small working artifact. | Prototype tied to a question, test findings and decision. | Personal projects demonstrate solution-building orientation; no public evidence of a specific enterprise PoC. | Label personal projects clearly; add PoC evidence only after validating actual artifact and outcome. |
+| API and system integration | Connect services while handling schemas, auth, retries, idempotency and errors. | Integration diagrams, contracts, test cases, reconciliation and operational behavior. | User describes banking data integration, digital lending/core banking, and multi-bank screening; README mentions core banking disbursement for the team platform. | Specific interfaces, protocols, ownership and production status require confirmation. Use neutral “worked across integration requirements/delivery” where accurate. |
+| Data engineering / data quality | Ingest, normalize, validate, reconcile and make data usable. | Pipeline design, lineage, quality checks, throughput and recovery. | User-provided sanctions description includes daily external list ingestion, database integration and data quality. | Data volumes, tools, schema, safeguards and personal engineering tasks unknown. Do not state large-scale figures or pipeline implementation as personal coding. |
+| LLM application design | Apply models to a workflow with boundaries, structured outputs, tools and failure handling. | Task-specific architecture, model choice, fallback path and observed behavior. | Profile README describes local Whisper-based transcription (speech recognition) and AI-oriented experiments. | This is not evidence of LLM agents/RAG. State the actual speech-to-text use and do not imply agent deployment. |
+| RAG, agents and tool use | Ground model answers in authorized data, orchestrate actions and constrain execution. | Retrieval/evaluation sets, permissions, tool schemas, escalation and traces. | No public evidence found. | Do not claim production RAG or agents; mark as a learning/development priority unless a real project is supplied. |
+| Evaluation and quality | Measure model/system quality on representative tasks before and after changes. | Test sets, task success, error categories, regression checks and human review. | No public evaluation evidence found. | Add an evaluation plan or experiments only when built; never imply accuracy or business gains without measured data. |
+| AI safety and security | Protect sensitive data and prevent prompt injection, excess agency and unsafe outputs. | Data boundaries, access control, validation, monitoring, human approval and incident path. | README claims a local-by-default Transcribe Studio mode and optional public mode safeguards; this is project-description evidence, not a formal security audit. | Validate implementation and current behavior. Do not call it enterprise secure or compliant without audit evidence. |
+| Enterprise deployment / operations | Release to real environments and keep the system reliable, observable and supportable. | Release gates, environment details, monitoring, incident runbooks, adoption and steady state. | Owner reports UAT releases, deployment and production delivery for banking projects. Profile says Digital Lending is in active development. | Logs, release dates, production scope, operational measures and exact role need confirmation. State “UAT/deployment delivery” as owner-provided pending validation. |
+| Customer implementation and adoption | Work with user teams through integration, change, training and production use. | Customer-side implementation, enablement, feedback and adoption evidence. | User reports client-facing work and post-production/continued implementation. | Customer-safe examples, audience and adoption measures are absent. Keep client names anonymized where appropriate and validate permission. |
+| Productization and field feedback | Turn repeated implementation patterns into reusable product capabilities. | Reusable components, playbooks, backlog changes and feedback loops. | README's lending platform describes policy/configuration as data and a full lifecycle. | No proof that Anik personally productized patterns or influenced roadmap. Show only documented product/roadmap work. |
+| Delivery leadership | Coordinate scope, sequencing, risk, stakeholders and engineering work toward outcome. | Clear ownership, decision cadence, risk resolution, release and outcome. | Current Project Manager role; chronology and product/delivery focus documented in profile repo. | Project-level outcomes and delivery measures require validation. This is a core strength, but does not by itself establish engineering. |
+| Executive / engineering communication | Make trade-offs understandable across business, operations, security and engineering. | Decision memos, architecture walkthroughs, status with decisions and escalations. | Owner describes client communication and technical team coordination. | No public artifacts. Represent through the approach and case narratives; substantiate with sanitized examples. |
+| Reuse and learning | Capture what worked and make future implementations cheaper/safer. | Patterns, templates, tests, feedback to product and measurable reuse. | No direct public evidence found. | Potential future evidence; do not claim until specific reusable output exists. |
+
+## FDE engineering requirements versus adjacent work
+
+| Work | FDE engineering requirement? | What Anik can claim now |
+|---|---|---|
+| Requirements, stakeholder coordination, planning, UAT facilitation and release coordination | Valuable FDE-adjacent responsibilities; insufficient alone for FDE engineering. | Use as delivery leadership and customer-facing solution work, with actual scope. |
+| Architecture participation and technical feasibility discussion | Important; depth varies, and a job title does not prove implementation. | Say “worked with engineering on solution design / integration planning” only where his role is validated. |
+| Writing production code, building integrations, debugging, deploying and operating software | Core technical proof for engineering FDE roles. | Point to individual public personal projects; do not extend those claims to client systems without artifacts. |
+| LLM app, agents/RAG, evaluations, production guardrails | Increasingly expected in AI-specialized FDE roles. | Current public profile supports speech recognition experimentation, not enterprise LLM/agent rollout. |
+| Field-to-product feedback and reuse | Key differentiator between one-off services and scalable FDE. | Treat as an opportunity to document after verifying roadmap influence or reusable outputs. |
+
+## AI capability ladder for the portfolio
+
+1. **AI-assisted work:** research, requirements drafting, coding assistance and workflow automation. Name tools and tasks only when personally used; state whether output is reviewed by a person.
+2. **AI as an engineering capability:** model/API integration, transcription, LLM workflows, retrieval, tool calling or agents. Describe system boundaries, data handling, testing and prototype/production state.
+3. **AI in business transformation:** redesigned workflows, operational controls, decision support or compliance use cases. State baseline, human decision points, adoption and measured value.
+4. **AI leadership:** selecting opportunities, feasibility, risk, sequencing, evaluation and value measurement. This can be shown without claiming to be a model researcher, if backed by decisions and outcomes.
+
+The public Transcribe Studio description fits a personal AI-enabled application at the engineering/product level: local speech transcription with editable output. It should not be described as enterprise transformation. The profile's AI-assisted development language is a productivity claim that should be backed with a real example or tempered to “exploring.”
+
+## Industry differences
+
+- **Frontier AI companies:** expect strong software engineering, LLM deployment, evaluations and direct customer delivery; field learning feeds research and product. OpenAI postings explicitly ask for production-quality code and prior technical deployment experience.
+- **Data/operations platforms:** emphasize messy customer data, bespoke applications, architecture, autonomy and high-stakes implementation. Palantir describes work spanning customer executives, architecture, data and code.
+- **FinTech / compliance:** add API integration, identity/risk workflows, privacy, auditability, correctness, service reliability and human control. Middesk and ClarityPay job descriptions tie AI to real financial/compliance workflows, test/evaluation harnesses and operational ownership.
+- **Banking technology / consulting:** often separates product/solution architecture, implementation consultants, project leaders and engineers. These can be FDE-adjacent; the portfolio should name the actual function performed rather than collapse roles together.
+
+## Future direction
+
+The role is widening from custom integration toward production AI workflow ownership: discovery, agentic workflow design, evaluation, security, observability, adoption and reusable deployment patterns. As tools make prototypes cheaper, differentiation shifts to selecting the right problem, integrating with institutional data and permissions, proving task quality, and handling failure responsibly. This makes Anik's banking domain and customer-to-engineering delivery experience relevant, while leaving a clear proof gap in direct software/LLM implementation at enterprise production scale.
+
+## Sources
+
+- [OpenAI FDE, San Francisco](https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/) — discovery through rollout, production code, adoption and feedback loops.
+- [OpenAI FDE, AI Infrastructure](https://openai.com/careers/forward-deployed-engineer-%28fde%29-ai-infra-sf-san-francisco/) — prototyping, validation, production deployment and reusable tools.
+- [Palantir Forward Deployed Software Engineer](https://jobs.lever.co/palantir/5168e8fd-fec1-4fea-b7a1-81bdaea65850) — customer embedded architecture, data, application and end-to-end ownership.
+- [Palantir Forward Deployed AI Engineer](https://jobs.lever.co/palantir/ff1029bd-bb6d-4d78-a03e-5f9744d0b798) — AI strategy and implementation into real operations.
+- [Middesk Forward Deployed Engineer](https://jobs.ashbyhq.com/middesk/a72b1048-1001-49b1-92bd-9c44574f939b) — FinTech integrations, AI workflows, evals and reusable product feedback.
+- [ClarityPay Forward Deployed Engineer, AI](https://jobs.ashbyhq.com/claritypay/44202c9c-7a07-45d3-81dd-ca18fcb029d3) — AI agents and controls embedded in lending/operations workflows.
+- [OWASP Top 10 for LLM Applications](https://owasp.org/projects/top-10-for-large-language-model-applications) — prompt injection, insecure outputs, sensitive data disclosure, excessive agency and overreliance.
+
+Job descriptions show employer expectations, not a universal standard. They change over time and should not be treated as evidence about Anik's employment history.
