@@ -1,65 +1,147 @@
 (() => {
-  const root = document.documentElement;
-  const themeButton = document.querySelector('.theme-toggle');
-  const menuButton = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.nav-links');
-  let storedTheme = null;
-  try {
-    storedTheme = localStorage.getItem('mhanik-theme-v2');
-  } catch (_) {
-    storedTheme = null;
-  }
-
-  if (storedTheme === 'light' || storedTheme === 'dark') root.dataset.theme = storedTheme;
+  const root=document.documentElement;
+  const themeButton=document.querySelector('.theme-toggle');
+  const menuButton=document.querySelector('.menu-toggle');
+  const nav=document.querySelector('.nav-links');
+  const compactHeader=document.getElementById('scroll-header');
+  const compactCta=compactHeader.querySelector('.scroll-header-cta');
+  const appearanceDialog=document.getElementById('appearance-dialog');
+  const appearanceClose=appearanceDialog.querySelector('.appearance-close');
+  const appearanceOptions=[...appearanceDialog.querySelectorAll('[data-theme-choice]')];
+  const themes={
+    'editorial-warmth':{name:'Editorial Warmth',background:'#EFE7DA'},
+    'nocturne-tech':{name:'Nocturne Tech',background:'#0B1120'},
+    'classic-executive':{name:'Classic Executive',background:'#F1F5F9'},
+    'creative-studio':{name:'Creative Studio',background:'#FFFBF5'},
+    'organic-minimal':{name:'Organic Minimal',background:'#F5F2EB'},
+    'mono-editorial':{name:'Mono Editorial',background:'#F9F9FB'},
+    'bauhaus-craft':{name:'Bauhaus Craft',background:'#FBFBF9'},
+    'soft-atmosphere':{name:'Soft Atmosphere',background:'#FAF7F2'},
+    'brutalist-modern':{name:'Brutalist Modern',background:'#0D0D0D'},
+    'brutalist-nocturne':{name:'Brutalist Nocturne',background:'#0D0D0D'},
+    'electric-cobalt':{name:'Electric Cobalt',background:'#176BC2'}
+  };
+  let storedTheme=null;
+  try{storedTheme=localStorage.getItem('mhanik-theme-v3')||localStorage.getItem('mhanik-theme-v2')}catch(_){storedTheme=null}
+  if(storedTheme==='light')storedTheme='classic-executive';
+  if(storedTheme==='dark')storedTheme='nocturne-tech';
+  root.dataset.theme=Object.hasOwn(themes,storedTheme)?storedTheme:'nocturne-tech';
   updateThemeLabel();
+  syncAppearanceOptions();
 
-  themeButton.addEventListener('click', () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem('mhanik-theme-v2', next);
-    } catch (_) {
-      // Theme switching still works if storage is unavailable for this origin.
-    }
-    updateThemeLabel();
+  themeButton.addEventListener('click',()=>{
+    appearanceDialog.showModal();
+    themeButton.setAttribute('aria-expanded','true');
+    const active=appearanceOptions.find(option=>option.dataset.themeChoice===root.dataset.theme);
+    (active||appearanceClose).focus();
   });
+  appearanceClose.addEventListener('click',()=>appearanceDialog.close());
+  appearanceDialog.addEventListener('close',()=>themeButton.setAttribute('aria-expanded','false'));
+  appearanceDialog.addEventListener('click',event=>{if(event.target===appearanceDialog)appearanceDialog.close()});
+  appearanceOptions.forEach(option=>option.addEventListener('click',()=>{
+    const theme=option.dataset.themeChoice;
+    if(!Object.hasOwn(themes,theme))return;
+    root.dataset.theme=theme;
+    try{localStorage.setItem('mhanik-theme-v3',theme)}catch(_){}
+    updateThemeLabel();syncAppearanceOptions();appearanceDialog.close();
+  }));
+
+  function syncAppearanceOptions(){appearanceOptions.forEach(option=>option.setAttribute('aria-pressed',String(option.dataset.themeChoice===root.dataset.theme)))}
+  function updateThemeLabel(){
+    const theme=themes[root.dataset.theme]||themes['nocturne-tech'];
+    themeButton.setAttribute('aria-label','Change appearance. Current theme: '+theme.name);
+    themeButton.title='Change appearance · '+theme.name;
+    themeButton.querySelector('.theme-label').textContent='Change appearance';
+    themeButton.querySelector('.theme-icon').textContent='◐';
+    document.querySelector('meta[name="theme-color"]').content=theme.background;
+  }
 
   menuButton.addEventListener('click', () => {
     const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
     menuButton.setAttribute('aria-expanded', String(!isOpen));
     menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
     nav.classList.toggle('open', !isOpen);
+    requestAnimationFrame(queueNavigationUpdate);
   });
 
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    if (link.hash) {
-      sectionLinks.forEach(sectionLink => {
-        if (sectionLink === link) sectionLink.setAttribute('aria-current', 'location');
-        else sectionLink.removeAttribute('aria-current');
-      });
+  const sectionLinks=[...nav.querySelectorAll('a[href^="#"]')];
+  const sectionEntries=sectionLinks.map((link,index)=>{
+    const target=document.querySelector(link.getAttribute('href'));
+    link.dataset.navNumber=String(index+1).padStart(2,'0');
+    return target?{link,target,index}:null;
+  }).filter(Boolean);
+  const progressCount=nav.querySelector('.nav-progress-count');
+  const progressCurrent=nav.querySelector('.nav-progress-current');
+  const progressTrack=nav.querySelector('.nav-progress-track i');
+  const navIndicator=nav.querySelector('.nav-active-indicator');
+  let clickedTargetId=null;
+  let scrollFrame=0;
+  let releaseClickTimer=0;
+
+  function setCurrentNavigation(entry){
+    if(!entry)return;
+    sectionLinks.forEach(link=>{
+      if(link===entry.link)link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+    const count=String(entry.index+1).padStart(2,'0')+' / '+String(sectionEntries.length).padStart(2,'0');
+    if(progressCount)progressCount.textContent=count;
+    if(progressCurrent)progressCurrent.textContent=entry.link.dataset.navLabel||entry.link.textContent.replace(/↗/g,'').trim();
+    if(progressTrack)progressTrack.style.width=((entry.index+1)/sectionEntries.length*100)+'%';
+    if(navIndicator){const center=entry.link.offsetTop+entry.link.offsetHeight/2;navIndicator.style.transform='translate3d(0,'+(center-7)+'px,0)';navIndicator.style.opacity='1';}
+  }
+
+  function findEntryAtReadingLine(){
+    const line=Math.max(96,Math.min(window.innerHeight*.36,window.innerHeight-80));
+    if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3)return sectionEntries[sectionEntries.length-1];
+    const rects=sectionEntries.map(entry=>({entry,rect:entry.target.getBoundingClientRect()}));
+    const underLine=rects.find(item=>item.rect.top<=line&&item.rect.bottom>line);
+    if(underLine)return underLine.entry;
+    return rects.reduce((best,item)=>Math.abs(item.rect.top-line)<Math.abs(best.rect.top-line)?item:best,rects[0])?.entry;
+  }
+
+  function updateNavigationFromScroll(){
+    scrollFrame=0;
+    const current=findEntryAtReadingLine();
+    if(clickedTargetId){
+      const targetEntry=sectionEntries.find(entry=>entry.target.id===clickedTargetId);
+      if(targetEntry){
+        const line=Math.max(96,Math.min(window.innerHeight*.36,window.innerHeight-80));
+        const rect=targetEntry.target.getBoundingClientRect();
+        if(rect.top<=line&&rect.bottom>line){setCurrentNavigation(targetEntry);clickedTargetId=null;clearTimeout(releaseClickTimer);return;}
+        setCurrentNavigation(targetEntry);return;
+      }
     }
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', 'Open navigation');
+    setCurrentNavigation(current);
+  }
+
+  function syncCompactHeader(){
+    const visible=window.scrollY>96;
+    compactHeader.classList.toggle('is-visible',visible);
+    compactHeader.setAttribute('aria-hidden',String(!visible));
+    compactCta.tabIndex=visible?0:-1;
+  }
+  function queueNavigationUpdate(){
+    syncCompactHeader();
+    if(scrollFrame)return;
+    scrollFrame=requestAnimationFrame(updateNavigationFromScroll);
+  }
+  sectionLinks.forEach(link=>link.addEventListener('click',()=>{
+    const entry=sectionEntries.find(item=>item.link===link);
+    if(entry){clickedTargetId=entry.target.id;setCurrentNavigation(entry);clearTimeout(releaseClickTimer);releaseClickTimer=setTimeout(()=>{clickedTargetId=null;queueNavigationUpdate();},1800);}
+    menuButton.setAttribute('aria-expanded','false');
+    menuButton.setAttribute('aria-label','Open navigation');
     nav.classList.remove('open');
   }));
-
-  const sectionLinks = [...nav.querySelectorAll('a[href^="#"]')];
-  const linkedSections = sectionLinks
-    .map(link => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-  if ('IntersectionObserver' in window) {
-    const sectionObserver = new IntersectionObserver(entries => {
-      const visible = entries
-        .filter(entry => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
-      sectionLinks.forEach(link => {
-        if (link.hash === `#${visible.target.id}`) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    }, { rootMargin: '-35% 0px -45% 0px', threshold: [0, 0.15, 0.35, 0.6] });
-    linkedSections.forEach(section => sectionObserver.observe(section));
-  }
+  window.addEventListener('scroll',queueNavigationUpdate,{passive:true});
+  window.addEventListener('resize',queueNavigationUpdate,{passive:true});
+  window.addEventListener('hashchange',()=>{
+    const entry=sectionEntries.find(item=>item.link.hash===window.location.hash);
+    if(entry){clickedTargetId=entry.target.id;setCurrentNavigation(entry);clearTimeout(releaseClickTimer);releaseClickTimer=setTimeout(()=>{clickedTargetId=null;queueNavigationUpdate();},1800);}
+    queueNavigationUpdate();
+  });
+  syncCompactHeader();
+  requestAnimationFrame(queueNavigationUpdate);
 
   const lendingStages = [
     'Customer onboarding and e-KYC establish the application record.',
@@ -80,13 +162,65 @@
     });
   });
 
+  const lifecycle = [
+    {title:'Frame the opportunity',copy:'Clarify the customer need, scope and feasibility before the team commits to a solution.',work:['Customer discussions','Scope definition','Feasibility & estimation','Proposal support']},
+    {title:'Understand the workflow and shape a solution',copy:'Connect stakeholder needs, business processes and technical constraints into a shared solution direction.',work:['Requirement workshops','Business process analysis','Functional & non-functional needs','Integration planning']},
+    {title:'Keep product and engineering aligned',copy:'Carry requirements and decisions into implementation with product and engineering collaborators.',work:['Backlog clarification','Technical questions','Sprint & change coordination','Design discussion']},
+    {title:'Validate readiness for release',copy:'Coordinate quality activities and customer validation so issues and release decisions are visible.',work:['QA coordination','UAT & defects','Release readiness','Deployment coordination']},
+    {title:'Support adoption and learning',copy:'Use feedback and follow-through to help teams guide the next product and delivery decisions.',work:['Training coordination','Customer feedback','Post-launch support','Continuous improvement']}
+  ];
+  const lifeButtons=[...document.querySelectorAll('[data-life-stage]')];
+  lifeButtons.forEach((button,index)=>button.tabIndex=index===0?0:-1);
+  lifeButtons.forEach((button,index)=>button.addEventListener('click',()=>{
+    const phase=lifecycle[index]; if(!phase)return;
+    lifeButtons.forEach((item,i)=>{const active=i===index;item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;});
+    document.getElementById('life-panel').setAttribute('aria-labelledby',`life-tab-${index}`);
+    document.getElementById('life-kicker').textContent=String(index+1).padStart(2,'0')+' / '+['OPPORTUNITY','DISCOVERY & ARCHITECTURE','ENGINEERING','QUALITY & DEPLOYMENT','ADOPTION & GROWTH'][index];
+    document.getElementById('life-title').textContent=phase.title;document.getElementById('life-copy').textContent=phase.copy;
+    document.getElementById('life-work').replaceChildren(...phase.work.map(label=>{const span=document.createElement('span');span.textContent=label;return span;}));
+  }));
+  lifeButtons.forEach((button,index)=>button.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?lifeButtons.length-1:(index+(event.key==='ArrowRight'?1:-1)+lifeButtons.length)%lifeButtons.length;lifeButtons[next].focus();lifeButtons[next].click();}));
+
+  const workbench=[
+    {kicker:'PUBLIC TEAM REPOSITORY',title:'Digital Lending Platform',copy:'Repository documentation describes a Next.js portal, a Java / Spring Boot modular monolith and PostgreSQL. Business decisions are authoritative in the backend; product rules are configuration-driven.',a:'Web portal',b:'Business services',c:'Data & integrations',url:'https://github.com/mhanikbd/Digital_Lending_Platform'},
+    {kicker:'PERSONAL PROJECT · REPOSITORY DOCS',title:'Transcribe Studio',copy:'A speech workflow for Bangla and English: audio input, Whisper-based transcription, transcript review and export. The repository documents local operation and an optional public mode with separate retention and limits.',a:'Audio input',b:'Transcribe & review',c:'Document export',url:'https://github.com/mhanikbd/Transcribe-Studio---Extract-Audio-To-Text-in-Word-Excel-txt-PDF'},
+    {kicker:'PERSONAL PROJECT · REPOSITORY DOCS',title:'ReelsMaker',copy:'A client-side editing workflow: assemble vertical video in the browser and export through WebCodecs with MP4 and WebM paths documented. Browser support affects export capability.',a:'Media assets',b:'Browser timeline',c:'Video export',url:'https://github.com/mhanikbd/ReelsMaker'}
+  ];
+  const benchTabs=[...document.querySelectorAll('[data-bench]')];
+  benchTabs.forEach((button,index)=>button.tabIndex=index===0?0:-1);
+  benchTabs.forEach((button,index)=>button.addEventListener('click',()=>{const item=workbench[index];if(!item)return;benchTabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});document.getElementById('bench-panel').setAttribute('aria-labelledby',`bench-tab-${index}`);for(const [id,value] of [['bench-kicker',item.kicker],['bench-title',item.title],['bench-copy',item.copy],['bench-node-a',item.a],['bench-node-b',item.b],['bench-node-c',item.c]])document.getElementById(id).textContent=value;document.getElementById('bench-link').href=item.url;}));
+  benchTabs.forEach((button,index)=>button.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?benchTabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+benchTabs.length)%benchTabs.length;benchTabs[next].focus();benchTabs[next].click();}));
+
+  const consultationForm=document.getElementById('consultation-form');
+  const formStatus=document.getElementById('form-status');
+  consultationForm.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!consultationForm.reportValidity())return;
+    const data=new FormData(consultationForm);
+    const interests=data.getAll('interest');
+    const recipient=consultationForm.dataset.responseEmail||'';
+    const whatsappBase=consultationForm.dataset.whatsappUrl||'';
+    const subject=encodeURIComponent('Consultation request from '+String(data.get('name')).trim());
+    const message=[
+      'Consultation request',
+      'Name: '+String(data.get('name')).trim(),
+      'Email: '+String(data.get('email')).trim(),
+      'WhatsApp: '+(String(data.get('whatsapp')||'').trim()||'Not provided'),
+      'Company: '+(String(data.get('company')||'').trim()||'Not provided'),
+      'Consultation areas: '+(interests.join(', ')||'Not selected'),
+      '',String(data.get('message')||'').trim()
+    ].join('\n');
+    const body=encodeURIComponent(message);
+    if(whatsappBase)window.open(whatsappBase+(whatsappBase.includes('?')?'&':'?')+'text='+body,'_blank','noopener,noreferrer');
+    if(recipient){
+      formStatus.textContent='WhatsApp is opening and an email draft is ready. Review each message and press Send to deliver it.';
+      window.location.href='mailto:'+encodeURIComponent(recipient)+'?subject='+subject+'&body='+body;
+    }else{
+      formStatus.textContent='WhatsApp is opening with your request. An email address is not configured yet.';
+    }
+  });
+
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  function updateThemeLabel() {
-    const isLight = root.dataset.theme === 'light';
-    themeButton.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
-    themeButton.title = isLight ? 'Switch to dark theme' : 'Switch to light theme';
-    themeButton.querySelector('.theme-icon').textContent = isLight ? '☼' : '◐';
-    document.querySelector('meta[name="theme-color"]').content = isLight ? '#f5f8fc' : '#060A14';
-  }
+
 })();
