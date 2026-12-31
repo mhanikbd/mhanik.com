@@ -431,7 +431,7 @@ body{word-spacing:.05em}
 .hero-actions{gap:12px}
 .hero-proof-location,.hero-proof .proof-status{white-space:nowrap}
 .hero-positioning span{padding:6px 10px;font-size:clamp(12px,.86vw,15px)}
-.hero-lede{font-size:clamp(18px,1.55vw,27px)}
+.hero-lede{font-size:clamp(18px,1.55vw,27px);text-wrap:balance}
 .hero-actions .button{min-height:54px;padding-inline:24px;font-size:17px}
 @media(min-width:901px){
   .hero,.hero-intro-top{top:auto}
