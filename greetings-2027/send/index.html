@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Create a New Year greeting</title>
+<link rel="icon" href="../assets/favicon.png">
+<style>
+@font-face{font-family:Anek;src:url(../assets/anek-latin.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:Anek;src:url(../assets/anek-bengali.woff2) format("woff2");font-weight:100 800;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{min-height:100vh;margin:0;padding:clamp(18px,3vw,40px) 20px 56px;color:#f3f2ff;font:19px/1.5 Anek,"Segoe UI",sans-serif;background:linear-gradient(#04050b,#070a1e 55%,#121a55 84%,#2a1f6b) fixed #04050b}
+main,.brand{max-width:620px;margin:0 auto}
+main{margin-top:40px}
+.brand{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;font-weight:700;line-height:1.2}
+.brand img{border-radius:50%;box-shadow:0 0 0 2px #a99bff,0 0 30px -4px #5b4dff}
+.brand small{display:block;font-weight:400;color:#c3c6de}
+h1{margin:0 0 22px;font-size:clamp(34px,7vw,50px);line-height:1.05;letter-spacing:-.022em;font-weight:760;text-wrap:balance}
+h2{margin:0 0 10px;font-size:23px;line-height:1.2;overflow-wrap:anywhere}
+label{display:block;margin-bottom:16px;font-weight:600}
+input{width:100%;height:54px;margin-top:4px;padding:3px 16px 0;font:500 20px Anek,sans-serif;color:#fff;background:#0a0b16cc;border:1.5px solid #ffffff59;border-radius:12px}
+input::placeholder{color:#a3a3bd}
+.main,.alt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:3px 24px 0;font:700 18px Anek,sans-serif;color:#fff;border:0;border-radius:12px;cursor:pointer;text-decoration:none}
+.main{background:linear-gradient(80deg,#1f3bff,#5b4dff 48%,#9b5cff);box-shadow:0 0 44px -8px #5b4dff}
+.main:hover{filter:brightness(1.15)}
+form .main{width:100%;min-height:58px;font-size:21px}
+.alt{background:#0a0b16cc;box-shadow:inset 0 0 0 1.5px #ffffff59}
+.alt:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.icon{width:50px;padding:0;flex:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+section{margin-top:36px;padding-top:26px;border-top:1px solid #ffffff2e}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #ffffff2e}
+li span{margin-right:auto;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<a class="brand" href="../"><img src="../assets/logo.jpg" alt="" width="68" height="68"><span>Mehedi Hasan Anik<small>New Year 2027 greetings</small></span></a>
+<main>
+  <h1>Who is this greeting for?</h1>
+  <form id="form">
+    <label>Name<input id="name" required maxlength="80" autocomplete="off" autofocus placeholder="Mr. Shoaib Chowdhury"></label>
+    <button class="main" type="submit">Create greeting</button>
+  </form>
+
+  <section id="result" hidden aria-live="polite">
+    <h2 id="for"></h2>
+    <input id="link" readonly aria-label="Greeting link">
+    <div class="buttons">
+      <button class="main" type="button" id="copy">Copy link</button>
+      <a class="alt" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="alt" type="button" id="share" hidden>Share</button>
+      <button class="alt" type="button" id="play" hidden>Hear it</button>
+      <a class="alt" id="open" target="_blank" rel="noopener">Open page</a>
+    </div>
+  </section>
+
+  <section id="recent" hidden><h2>History</h2><ul></ul></section>
+</main>
+<script src="../assets/voice.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const base = /^https?:$/.test(location.protocol) ? new URL('../', location.href).href : 'https://mhanik.com/greetings-2027/';
+  const linkFor = n => base + '#' + Greeting.encode(n);
+  const icon = d => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const COPY = icon('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>'), DONE = icon('<path d="M4 12.5l5 5L20 6.5"/>');
+  let now = null, saved = [];
+  try { saved = JSON.parse(localStorage.getItem('greetings-2027') || '[]'); } catch {}
+
+  const copy = async (text, b) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch { $('link').value = text; $('link').select(); document.execCommand('copy'); }
+    if (b) { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy link'; }, 1600); }
+  };
+  const show = n => {
+    const link = linkFor(n), text = `Dear ${n},\n\nYour New Year card is here:\n${link}\n\n${Greeting.sender}`;
+    if (now) now.voice.stop();
+    now = { link, text, voice: new Voice(Greeting.talk(n)) };
+    $('for').textContent = `Greeting for ${n}`;
+    $('link').value = $('open').href = link;
+    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+    $('share').hidden = !navigator.share;
+    $('play').hidden = !window.speechSynthesis;
+    $('result').hidden = false;
+  };
+  const list = () => {
+    $('recent').hidden = !saved.length;
+    $('recent').querySelector('ul').replaceChildren(...saved.map(p => {
+      const li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('button');
+      s.textContent = p; b.className = 'alt icon'; b.innerHTML = COPY;
+      b.setAttribute('aria-label', `Copy link for ${s.textContent}`); b.title = 'Copy link';
+      b.onclick = async () => {
+        await copy(linkFor(p));
+        b.innerHTML = DONE; setTimeout(() => { b.innerHTML = COPY; }, 1600);
+      };
+      li.append(s, b); return li;
+    }));
+  };
+  $('form').onsubmit = e => {
+    e.preventDefault();
+    const n = Greeting.clean($('name').value);
+    if (!n) { $('name').focus(); return; }
+    show(n);
+    saved = [n, ...saved.filter(x => x !== n)].slice(0, 500);
+    try { localStorage.setItem('greetings-2027', JSON.stringify(saved)); } catch {}
+    list();
+    $('name').value = '';
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  $('copy').onclick = () => copy(now.link, $('copy'));
+  $('share').onclick = () => navigator.share({ text: now.text }).catch(() => {});
+  $('play').onclick = () => now.voice.play().catch(() => {});
+  list();
+</script>
+</body>
+</html>
