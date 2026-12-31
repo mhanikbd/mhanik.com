@@ -96,10 +96,25 @@
     link.dataset.navNumber=String(index+1).padStart(2,'0');
     return target?{link,target,index}:null;
   }).filter(Boolean);
-  const progressCount=nav.querySelector('.nav-progress-count');
-  const progressCurrent=nav.querySelector('.nav-progress-current');
-  const progressTrack=nav.querySelector('.nav-progress-track i');
+  const progressCount=document.querySelector('.nav-progress-count');
+  const progressCurrent=document.querySelector('.nav-progress-current');
+  const progressTrack=document.querySelector('.nav-progress-track i');
   const navIndicator=nav.querySelector('.nav-active-indicator');
+  const scrollCue=document.getElementById('scroll-cue');
+  let cueTimer=0;
+  function scheduleScrollCue(){
+    clearTimeout(cueTimer);
+    scrollCue.hidden=true;
+    cueTimer=setTimeout(()=>{
+      const current=findEntryAtReadingLine();
+      const next=sectionEntries[sectionEntries.indexOf(current)+1];
+      if(document.documentElement.classList.contains('ny')){scheduleScrollCue();return;}
+      if(!next)return;
+      scrollCue.href='#'+next.target.id;
+      scrollCue.setAttribute('aria-label','Scroll to '+next.link.textContent.replace(/↗/g,'').trim());
+      scrollCue.hidden=false;
+    },3000);
+  }
   let clickedTargetId=null;
   let scrollFrame=0;
   let releaseClickTimer=0;
@@ -113,7 +128,6 @@
     const count=String(entry.index+1).padStart(2,'0')+' / '+String(sectionEntries.length).padStart(2,'0');
     if(progressCount)progressCount.textContent=count;
     if(progressCurrent)progressCurrent.textContent=entry.link.dataset.navLabel||entry.link.textContent.replace(/↗/g,'').trim();
-    if(progressTrack)progressTrack.style.width=((entry.index+1)/sectionEntries.length*100)+'%';
     if(navIndicator){const center=entry.link.offsetTop+entry.link.offsetHeight/2;navIndicator.style.transform='translate3d(0,'+(center-7)+'px,0)';navIndicator.style.opacity='1';}
   }
 
@@ -128,6 +142,9 @@
 
   function updateNavigationFromScroll(){
     scrollFrame=0;
+    const scrollRange=document.documentElement.scrollHeight-window.innerHeight;
+    const progress=scrollRange>0?Math.min(1,Math.max(0,window.scrollY/scrollRange)):0;
+    if(progressTrack)progressTrack.style.width=(progress*100)+'%';
     const current=findEntryAtReadingLine();
     if(clickedTargetId){
       const targetEntry=sectionEntries.find(entry=>entry.target.id===clickedTargetId);
@@ -160,6 +177,9 @@
     menuButton.setAttribute('aria-label','Open navigation');
     nav.classList.remove('open');
   }));
+  window.addEventListener('scroll',scheduleScrollCue,{passive:true});
+  scrollCue.addEventListener('click',()=>{scrollCue.hidden=true;clearTimeout(cueTimer);});
+  scheduleScrollCue();
   window.addEventListener('scroll',queueNavigationUpdate,{passive:true});
   window.addEventListener('resize',queueNavigationUpdate,{passive:true});
   window.addEventListener('hashchange',()=>{
