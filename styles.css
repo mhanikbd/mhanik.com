@@ -356,3 +356,38 @@ body{background:radial-gradient(ellipse at 78% 3%,rgba(0,229,255,.075),transpare
 @media(min-width:901px) and (max-height:620px){.site-header{height:calc(100svh - 40px)}.site-header .nav-links{margin:5px 0;gap:0}.site-header .nav-links>a{padding-block:4px;font-size:9px}.site-header .nav-label{padding-bottom:3px}.site-header .nav-progress{margin-top:3px;padding-top:5px}.site-header .nav-progress-track{margin:4px 0}.site-header .theme-toggle{min-height:28px}}
 
 @media(min-width:901px){.site-header{border-color:rgba(var(--accent-rgb),.24);box-shadow:0 14px 44px rgba(0,0,0,.2),0 0 20px rgba(var(--accent-rgb),.07)}.site-header .nav-links>a{padding-block:8px}.site-header .nav-links{gap:1px}}
+
+
+/* Short bold headings: Unbounded with a gradient tuned to stay readable in every theme */
+@font-face{font-family:Unbounded;src:url("assets/profile/Unbounded-latin.woff2") format("woff2");font-style:normal;font-weight:200 900;font-display:swap}
+:root{--display:Unbounded,Sora,system-ui,sans-serif;--heading:linear-gradient(95deg,#00e5ff,#7c8cff 55%,#c77dff)}
+:root[data-theme="editorial-warmth"]{--heading:linear-gradient(95deg,#b8431f,#96384f 55%,#56603a)}
+:root[data-theme="classic-executive"]{--heading:linear-gradient(95deg,#1e3a8a,#2f62d9 55%,#b45309)}
+:root[data-theme="creative-studio"]{--heading:linear-gradient(95deg,#d9480f,#a21caf 55%,#4c1d95)}
+:root[data-theme="organic-minimal"]{--heading:linear-gradient(95deg,#46591f,#6b7626 55%,#99602a)}
+:root[data-theme="mono-editorial"]{--heading:linear-gradient(95deg,#111,#7a1420 55%,#c62828)}
+:root[data-theme="bauhaus-craft"]{--heading:linear-gradient(95deg,#1d4ed8,#7c2fb0 55%,#be123c)}
+:root[data-theme="soft-atmosphere"]{--heading:linear-gradient(95deg,#312e81,#7c3aed 55%,#c0267e)}
+:root:is([data-theme="brutalist-modern"],[data-theme="brutalist-nocturne"]){--heading:linear-gradient(95deg,#a3e635,#facc15 55%,#f43f5e)}
+:root[data-theme="electric-cobalt"]{--heading:linear-gradient(95deg,#fff,#ffd894 55%,#ffc4de)}
+:is(.hero h1,.section-heading h2,.insights-main h2,.consultation-intro h2){width:fit-content;max-width:100%;margin-bottom:0;padding:.04em .05em .14em 0;font-family:var(--display);font-weight:800;line-height:1.08;letter-spacing:-.035em;text-wrap:balance;background:var(--heading);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(31px,4.3vw,78px)}
+:is(.section-heading h2,.insights-main h2,.consultation-intro h2){font-size:clamp(28px,4.4vw,72px)}
+:is(.case-body,.lifecycle-panel,.workbench-copy,.form-heading,.project-copy,.capability-grid,.timeline-top) h3{font-weight:700}
+:is(.lifecycle-panel,.workbench-copy,.form-heading,.case-body) h3{font-family:var(--display);letter-spacing:-.03em}
+@media(max-width:900px){.hero h1{font-size:clamp(27px,8.6vw,60px)}.hero h1 br{display:inline}:is(.section-heading h2,.insights-main h2,.consultation-intro h2){font-size:clamp(26px,7.6vw,54px)}}
+@media(min-width:651px) and (max-width:900px){.hero h1{font-size:4.4vw}.consultation-intro h2{font-size:5vw}}
+@media(forced-colors:active){:is(.hero h1,.section-heading h2,.insights-main h2,.consultation-intro h2){background:none;color:CanvasText}}
+
+/* Spacing for the shorter copy: sections and cards follow their content instead of a full screen */
+.consultation-intro h2{margin-top:12px}
+.timeline-content .tag-row{margin-top:10px}
+.capability-grid-six article{min-height:0}
+.insight-list>div{align-items:center}
+@media(min-width:901px){:is(#about,#experience,#lifecycle,#ai-lab,#workbench,#capabilities,#insights,.work-section,.consultation-section){min-height:0;padding-block:clamp(64px,10svh,112px)}.case-featured .case-visual{min-height:210px}}
+@media(max-width:900px){.case-visual,.case-featured .case-visual{min-height:165px}}
+
+/* Footer: jump back to the top */
+.site-footer>a.to-top:not(.brand){display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 17px;border:1px solid rgba(var(--accent-rgb),.45);border-radius:999px;background:rgba(var(--accent-rgb),.08);color:var(--text);font:700 13px var(--head,Sora,sans-serif);transition:background .2s,transform .2s}
+.site-footer .to-top:hover{background:rgba(var(--accent-rgb),.18);transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.site-footer .to-top{transition:none}.site-footer .to-top:hover{transform:none}}

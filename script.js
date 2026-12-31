@@ -144,10 +144,10 @@
   requestAnimationFrame(queueNavigationUpdate);
 
   const lendingStages = [
-    'Customer onboarding and e-KYC establish the application record.',
-    'Credit scoring and screening help assess the application.',
-    'Configured product rules and approval workflows guide the decision.',
-    'The lifecycle continues through disbursement, repayments and collections.'
+    'Onboarding and e-KYC.',
+    'Credit scoring and screening.',
+    'Product rules and approvals.',
+    'Disbursement, repayment, collections.'
   ];
   const lendingDetail = document.getElementById('loan-stage-detail');
   document.querySelectorAll('[data-loan-stage]').forEach(button => {
@@ -163,11 +163,11 @@
   });
 
   const lifecycle = [
-    {title:'Frame the opportunity',copy:'Clarify the customer need, scope and feasibility before the team commits to a solution.',work:['Customer discussions','Scope definition','Feasibility & estimation','Proposal support']},
-    {title:'Understand the workflow and shape a solution',copy:'Connect stakeholder needs, business processes and technical constraints into a shared solution direction.',work:['Requirement workshops','Business process analysis','Functional & non-functional needs','Integration planning']},
-    {title:'Keep product and engineering aligned',copy:'Carry requirements and decisions into implementation with product and engineering collaborators.',work:['Backlog clarification','Technical questions','Sprint & change coordination','Design discussion']},
-    {title:'Validate readiness for release',copy:'Coordinate quality activities and customer validation so issues and release decisions are visible.',work:['QA coordination','UAT & defects','Release readiness','Deployment coordination']},
-    {title:'Support adoption and learning',copy:'Use feedback and follow-through to help teams guide the next product and delivery decisions.',work:['Training coordination','Customer feedback','Post-launch support','Continuous improvement']}
+    {title:'Frame it',copy:'Need, scope, feasibility.',work:['Customer discussions','Scope','Estimation']},
+    {title:'Shape it',copy:'Needs and constraints into one solution.',work:['Workshops','Process analysis','Integration planning']},
+    {title:'Build it',copy:'Product and engineering, aligned.',work:['Backlog','Change coordination','Design discussion']},
+    {title:'Prove it',copy:'Tested, accepted, ready to release.',work:['QA','UAT','Release readiness']},
+    {title:'Grow it',copy:'Feedback into the next decision.',work:['Training','Feedback','Improvement']}
   ];
   const lifeButtons=[...document.querySelectorAll('[data-life-stage]')];
   lifeButtons.forEach((button,index)=>button.tabIndex=index===0?0:-1);
@@ -175,16 +175,16 @@
     const phase=lifecycle[index]; if(!phase)return;
     lifeButtons.forEach((item,i)=>{const active=i===index;item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;});
     document.getElementById('life-panel').setAttribute('aria-labelledby',`life-tab-${index}`);
-    document.getElementById('life-kicker').textContent=String(index+1).padStart(2,'0')+' / '+['OPPORTUNITY','DISCOVERY & ARCHITECTURE','ENGINEERING','QUALITY & DEPLOYMENT','ADOPTION & GROWTH'][index];
+    document.getElementById('life-kicker').textContent=String(index+1).padStart(2,'0')+' / '+['OPPORTUNITY','DISCOVERY','ENGINEERING','QUALITY','GROWTH'][index];
     document.getElementById('life-title').textContent=phase.title;document.getElementById('life-copy').textContent=phase.copy;
     document.getElementById('life-work').replaceChildren(...phase.work.map(label=>{const span=document.createElement('span');span.textContent=label;return span;}));
   }));
   lifeButtons.forEach((button,index)=>button.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?lifeButtons.length-1:(index+(event.key==='ArrowRight'?1:-1)+lifeButtons.length)%lifeButtons.length;lifeButtons[next].focus();lifeButtons[next].click();}));
 
   const workbench=[
-    {kicker:'PUBLIC TEAM REPOSITORY',title:'Digital Lending Platform',copy:'Repository documentation describes a Next.js portal, a Java / Spring Boot modular monolith and PostgreSQL. Business decisions are authoritative in the backend; product rules are configuration-driven.',a:'Web portal',b:'Business services',c:'Data & integrations',url:'https://github.com/mhanikbd/Digital_Lending_Platform'},
-    {kicker:'PERSONAL PROJECT · REPOSITORY DOCS',title:'Transcribe Studio',copy:'A speech workflow for Bangla and English: audio input, Whisper-based transcription, transcript review and export. The repository documents local operation and an optional public mode with separate retention and limits.',a:'Audio input',b:'Transcribe & review',c:'Document export',url:'https://github.com/mhanikbd/Transcribe-Studio---Extract-Audio-To-Text-in-Word-Excel-txt-PDF'},
-    {kicker:'PERSONAL PROJECT · REPOSITORY DOCS',title:'ReelsMaker',copy:'A client-side editing workflow: assemble vertical video in the browser and export through WebCodecs with MP4 and WebM paths documented. Browser support affects export capability.',a:'Media assets',b:'Browser timeline',c:'Video export',url:'https://github.com/mhanikbd/ReelsMaker'}
+    {kicker:'TEAM PROJECT',title:'Digital Lending Platform',copy:'Next.js portal, Spring Boot backend, PostgreSQL. Rules live in configuration.',a:'Web portal',b:'Business services',c:'Data & integrations',url:'https://github.com/mhanikbd/Digital_Lending_Platform'},
+    {kicker:'PERSONAL PROJECT',title:'Transcribe Studio',copy:'Whisper turns audio into text. You review, then export.',a:'Audio input',b:'Transcribe & review',c:'Document export',url:'https://github.com/mhanikbd/Transcribe-Studio---Extract-Audio-To-Text-in-Word-Excel-txt-PDF'},
+    {kicker:'PERSONAL PROJECT',title:'ReelsMaker',copy:'Edit on a timeline, export with WebCodecs. Depends on browser support.',a:'Media assets',b:'Browser timeline',c:'Video export',url:'https://github.com/mhanikbd/ReelsMaker'}
   ];
   const benchTabs=[...document.querySelectorAll('[data-bench]')];
   benchTabs.forEach((button,index)=>button.tabIndex=index===0?0:-1);

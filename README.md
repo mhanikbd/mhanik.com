@@ -11,8 +11,9 @@ Open `index.html` in a browser, or serve this folder with any static file server
 - `index.html` — page content, metadata and structured data
 - `styles.css` — responsive layout, theme tokens and visual components
 - `script.js` — accessible sticky navigation, saved theme preference, lending lifecycle selector, engagement lifecycle tabs and technical workbench tabs
+- `new-year.js` — the 10-second New Year greeting. The date check that loads it is in the `<head>` of `index.html`; it stops after 10 January 2027 (Dhaka time). Preview it with `?newyear`. To remove it, delete that block and this file
 - `docs/research/` — positioning research, FDE analysis, experience mapping, content plan and evidence register
-- `assets/profile/` — selected project illustrations and licensed Sora / JetBrains Mono fonts reused from the public GitHub profile repository
+- `assets/profile/` — selected project illustrations and licensed fonts: Unbounded for headings, Sora and JetBrains Mono for text
 - `robots.txt` and `sitemap.xml` — search crawler guidance
 
 ## Update content
@@ -23,4 +24,4 @@ Edit the relevant section in `index.html`. Keep client work anonymized where nee
 
 The intended host is GitHub Pages on the `main` branch. The public repository and Pages settings can be connected after portfolio review. Custom domain and Cloudflare DNS changes need a separate review because the profile repository currently has a `CNAME` file and may already be serving the domain. Keep a rollback path by retaining the previous repository deployment until the new site is confirmed.
 
-The custom Sora and JetBrains Mono font files are distributed under the SIL Open Font License; license copies are in `assets/profile/`.
+The Unbounded, Sora and JetBrains Mono font files are distributed under the SIL Open Font License; license copies are in `assets/profile/`.
