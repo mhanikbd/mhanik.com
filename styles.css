@@ -541,3 +541,7 @@ body{word-spacing:.05em}
 .post-card .text-link{margin-top:auto;align-self:flex-start}
 .post-card .text-link:after{content:"";position:absolute;inset:0}
 @media(max-width:360px){.insight-list{grid-column:1}}
+
+/* Navigation photo: fills the whole circle, with no white edge */
+.site-header .brand-photo{padding:0;border:0;background:none;object-position:center;box-shadow:0 0 0 2px rgba(var(--accent-rgb),.45),0 8px 22px rgba(0,0,0,.24)}
+@media(min-width:901px){.site-header{height:min(680px,calc(100svh - 48px))}.site-header .brand{margin-top:3px}.site-header .brand-photo{width:clamp(64px,13.2svh,96px);height:clamp(64px,13.2svh,96px)}}
