@@ -38,7 +38,7 @@ li span{margin-right:auto;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<a class="brand" href="../"><img src="../assets/logo.jpg" alt="" width="68" height="68"><span>Mehedi Hasan Anik<small>New Year 2027 greetings</small></span></a>
+<a class="brand" href="../greetings/"><img src="../assets/logo.jpg" alt="" width="68" height="68"><span>Mehedi Hasan Anik<small>New Year 2027 greetings</small></span></a>
 <main>
   <h1>Who is this greeting for?</h1>
   <form id="form">
@@ -63,7 +63,7 @@ li span{margin-right:auto;overflow-wrap:anywhere}
 <script src="../assets/voice.js"></script>
 <script>
   const $ = id => document.getElementById(id);
-  const base = /^https?:$/.test(location.protocol) ? new URL('../', location.href).href : 'https://mhanik.com/greetings-2027/';
+  const base = /^https?:$/.test(location.protocol) ? new URL('../greetings/', location.href).href : 'https://mhanik.com/greetings-2027/greetings/';
   const linkFor = n => base + '#' + Greeting.encode(n);
   const icon = d => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const COPY = icon('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>'), DONE = icon('<path d="M4 12.5l5 5L20 6.5"/>');
