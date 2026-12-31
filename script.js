@@ -1,6 +1,6 @@
 (() => {
   const root=document.documentElement;
-  const themeButton=document.querySelector('.theme-toggle');
+  const themeButton=document.getElementById('theme-toggle');
   const menuButton=document.querySelector('.menu-toggle');
   const nav=document.querySelector('.nav-links');
   const compactHeader=document.getElementById('scroll-header');
@@ -19,7 +19,7 @@
     'soft-atmosphere':{name:'Soft Atmosphere',background:'#FAF7F2'},
     'brutalist-modern':{name:'Brutalist Modern',background:'#0D0D0D'},
     'brutalist-nocturne':{name:'Brutalist Nocturne',background:'#0D0D0D'},
-    'electric-cobalt':{name:'Electric Cobalt',background:'#176BC2'}
+    'electric-cobalt':{name:'Electric Cobalt',background:'#1460B3'}
   };
   let storedTheme=null;
   try{storedTheme=localStorage.getItem('mhanik-theme-v3')||localStorage.getItem('mhanik-theme-v2')}catch(_){storedTheme=null}
@@ -49,11 +49,36 @@
   function syncAppearanceOptions(){appearanceOptions.forEach(option=>option.setAttribute('aria-pressed',String(option.dataset.themeChoice===root.dataset.theme)))}
   function updateThemeLabel(){
     const theme=themes[root.dataset.theme]||themes['nocturne-tech'];
-    themeButton.setAttribute('aria-label','Change appearance. Current theme: '+theme.name);
-    themeButton.title='Change appearance · '+theme.name;
-    themeButton.querySelector('.theme-label').textContent='Change appearance';
-    themeButton.querySelector('.theme-icon').textContent='◐';
+    themeButton.setAttribute('aria-label','Theme: '+theme.name+'. Change theme');
+    themeButton.title='Theme · '+theme.name;
     document.querySelector('meta[name="theme-color"]').content=theme.background;
+  }
+
+  // Font switcher: the choice is saved in the visitor's browser and set early in the page head
+  const fontButton=document.getElementById('font-toggle');
+  const fontDialog=document.getElementById('font-dialog');
+  const fontOptions=[...fontDialog.querySelectorAll('[data-font-choice]')];
+  applyFont(root.dataset.font);
+  fontButton.addEventListener('click',()=>{
+    fontDialog.showModal();
+    fontButton.setAttribute('aria-expanded','true');
+    fontOptions.find(option=>option.dataset.fontChoice===root.dataset.font).focus();
+  });
+  fontDialog.querySelector('.appearance-close').addEventListener('click',()=>fontDialog.close());
+  fontDialog.addEventListener('close',()=>fontButton.setAttribute('aria-expanded','false'));
+  fontDialog.addEventListener('click',event=>{if(event.target===fontDialog)fontDialog.close()});
+  fontOptions.forEach(option=>option.addEventListener('click',()=>{
+    applyFont(option.dataset.fontChoice);
+    try{localStorage.setItem('mhanik-font-v1',option.dataset.fontChoice)}catch(_){}
+    fontDialog.close();
+  }));
+  function applyFont(choice){
+    const current=fontOptions.find(option=>option.dataset.fontChoice===choice)||fontOptions[0];
+    const name=current.querySelector('b').textContent;
+    root.dataset.font=current.dataset.fontChoice;
+    fontOptions.forEach(option=>option.setAttribute('aria-pressed',String(option===current)));
+    fontButton.setAttribute('aria-label','Font: '+name+'. Change font');
+    fontButton.title='Font · '+name;
   }
 
   menuButton.addEventListener('click', () => {
