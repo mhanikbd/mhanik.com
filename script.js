@@ -249,5 +249,31 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  // Latest LinkedIn posts, added through the form described in the README
+  const postFeed=document.getElementById('linkedin-posts');
+  fetch('data/linkedin-posts.json',{cache:'no-cache'}).then(response=>response.ok?response.json():[]).then(posts=>{
+    if(!posts.length)return;
+    postFeed.querySelector('.post-grid').append(...posts.slice(0,3).map(postCard));
+    postFeed.hidden=false;
+    // Keep links to this section and the one below it in place when the cards appear
+    if(performance.now()<4000&&['#contact','#linkedin-posts'].includes(location.hash))document.querySelector(location.hash).scrollIntoView();
+  }).catch(()=>{});
+  function postCard(post){
+    const date=new Date(post.date);
+    const show=options=>date.toLocaleString('en-GB',{timeZone:'Asia/Dhaka',...options});
+    const card=document.createElement('article');
+    card.className='post-card';
+    card.innerHTML='<time></time><h4></h4><p></p><a class="text-link" target="_blank" rel="noopener noreferrer">Read more <span aria-hidden="true">↗</span></a>';
+    const time=card.querySelector('time');
+    time.dateTime=post.date;
+    time.textContent=show({day:'numeric',month:'short',year:'numeric'})+' · '+show({hour:'numeric',minute:'2-digit',hour12:true}).toUpperCase();
+    card.querySelector('h4').textContent=post.title;
+    card.querySelector('p').textContent=post.line;
+    const link=card.querySelector('a');
+    link.href=/^https:\/\//.test(post.url)?post.url:'#';
+    link.setAttribute('aria-label','Read more on LinkedIn: '+post.title);
+    return card;
+  }
+
 
 })();
