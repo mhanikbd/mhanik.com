@@ -96,15 +96,49 @@
     link.dataset.navNumber=String(index+1).padStart(2,'0');
     return target?{link,target,index}:null;
   }).filter(Boolean);
-  const progressCount=document.querySelector('.nav-progress-count');
-  const progressCurrent=document.querySelector('.nav-progress-current');
-  const progressTrack=document.querySelector('.nav-progress-track i');
+  const progressLine=document.querySelector('.page-progress-line');
+  const progressTrack=progressLine.querySelector('i');
   const navIndicator=nav.querySelector('.nav-active-indicator');
   const scrollCue=document.getElementById('scroll-cue');
+  const welcomeGuide=document.getElementById('welcome-guide');
+  const welcomeForm=document.getElementById('welcome-guide-form');
+  const welcomeName=document.getElementById('welcome-guide-name');
+  let guideTimer=0;
+  let guideDismissed=false;
+  function scheduleWelcomeGuide(){
+    clearTimeout(guideTimer);
+    if(guideDismissed)return;
+    if(!welcomeGuide.contains(document.activeElement))welcomeGuide.hidden=true;
+    guideTimer=setTimeout(()=>{
+      const current=findEntryAtReadingLine();
+      if(document.documentElement.classList.contains('ny')){scheduleWelcomeGuide();return;}
+      if(!current||current.target.id==='contact')return;
+      scrollCue.hidden=true;
+      welcomeGuide.hidden=false;
+    },5000);
+  }
+  welcomeGuide.querySelector('.welcome-guide-close').addEventListener('click',()=>{
+    guideDismissed=true;
+    clearTimeout(guideTimer);
+    welcomeGuide.hidden=true;
+    scheduleScrollCue();
+  });
+  welcomeForm.addEventListener('submit',event=>{
+    event.preventDefault();
+    const name=welcomeName.value.trim();
+    if(!name){welcomeName.focus();return;}
+    const contactName=document.querySelector('#consultation-form input[name="name"]');
+    if(contactName&&!contactName.value.trim())contactName.value=name;
+    guideDismissed=true;
+    clearTimeout(guideTimer);
+    welcomeGuide.hidden=true;
+    window.location.hash='contact';
+  });
   let cueTimer=0;
   function scheduleScrollCue(){
     clearTimeout(cueTimer);
     scrollCue.hidden=true;
+    if(!welcomeGuide.hidden)return;
     cueTimer=setTimeout(()=>{
       const current=findEntryAtReadingLine();
       const next=sectionEntries[sectionEntries.indexOf(current)+1];
@@ -125,9 +159,6 @@
       if(link===entry.link)link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     });
-    const count=String(entry.index+1).padStart(2,'0')+' / '+String(sectionEntries.length).padStart(2,'0');
-    if(progressCount)progressCount.textContent=count;
-    if(progressCurrent)progressCurrent.textContent=entry.link.dataset.navLabel||entry.link.textContent.replace(/↗/g,'').trim();
     if(navIndicator){const center=entry.link.offsetTop+entry.link.offsetHeight/2;navIndicator.style.transform='translate3d(0,'+(center-7)+'px,0)';navIndicator.style.opacity='1';}
   }
 
@@ -144,7 +175,8 @@
     scrollFrame=0;
     const scrollRange=document.documentElement.scrollHeight-window.innerHeight;
     const progress=scrollRange>0?Math.min(1,Math.max(0,window.scrollY/scrollRange)):0;
-    if(progressTrack)progressTrack.style.width=(progress*100)+'%';
+    progressTrack.style.height=(progress*100)+'%';
+    progressLine.setAttribute('aria-valuenow',String(Math.round(progress*100)));
     const current=findEntryAtReadingLine();
     if(clickedTargetId){
       const targetEntry=sectionEntries.find(entry=>entry.target.id===clickedTargetId);
@@ -177,9 +209,11 @@
     menuButton.setAttribute('aria-label','Open navigation');
     nav.classList.remove('open');
   }));
+  window.addEventListener('scroll',scheduleWelcomeGuide,{passive:true});
   window.addEventListener('scroll',scheduleScrollCue,{passive:true});
   scrollCue.addEventListener('click',()=>{scrollCue.hidden=true;clearTimeout(cueTimer);});
   scheduleScrollCue();
+  scheduleWelcomeGuide();
   window.addEventListener('scroll',queueNavigationUpdate,{passive:true});
   window.addEventListener('resize',queueNavigationUpdate,{passive:true});
   window.addEventListener('hashchange',()=>{
@@ -228,6 +262,40 @@
   }));
   lifeButtons.forEach((button,index)=>button.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?lifeButtons.length-1:(index+(event.key==='ArrowRight'?1:-1)+lifeButtons.length)%lifeButtons.length;lifeButtons[next].focus();lifeButtons[next].click();}));
 
+  // Preview the lifecycle while its tabs are in view. Manual selection takes priority.
+  const lifecycleMap=document.querySelector('.lifecycle-map');
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let lifecycleTimer=0;
+  let lifecycleInView=false;
+  let lifecycleManual=false;
+  function stopLifecyclePreview(){clearInterval(lifecycleTimer);lifecycleTimer=0;}
+  function startLifecyclePreview(){
+    stopLifecyclePreview();
+    if(!lifecycleInView||lifecycleManual||reducedMotion.matches||document.hidden)return;
+    lifeButtons[0].click();
+    let index=0;
+    lifecycleTimer=setInterval(()=>{
+      index=(index+1)%lifeButtons.length;
+      lifeButtons[index].click();
+    },1000);
+  }
+  if(lifecycleMap&&lifeButtons.length&&'IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      const visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=0.5;
+      if(visible===lifecycleInView)return;
+      lifecycleInView=visible;
+      if(visible)startLifecyclePreview();
+      else{stopLifecyclePreview();lifecycleManual=false;}
+    },{threshold:0.5});
+    observer.observe(lifecycleMap);
+    const takeControl=()=>{lifecycleManual=true;stopLifecyclePreview();};
+    lifecycleMap.addEventListener('pointerdown',takeControl);
+    lifecycleMap.addEventListener('keydown',takeControl);
+    lifecycleMap.addEventListener('focusin',takeControl);
+    document.addEventListener('visibilitychange',()=>document.hidden?stopLifecyclePreview():startLifecyclePreview());
+    reducedMotion.addEventListener('change',startLifecyclePreview);
+  }
+
   const workbench=[
     {kicker:'TEAM PROJECT',title:'Digital Lending Platform',copy:'Next.js portal, Spring Boot backend, PostgreSQL. Rules live in configuration.',a:'Web portal',b:'Business services',c:'Data & integrations',url:'https://github.com/mhanikbd/Digital_Lending_Platform'},
     {kicker:'PERSONAL PROJECT',title:'Transcribe Studio',copy:'Whisper turns audio into text. You review, then export.',a:'Audio input',b:'Transcribe & review',c:'Document export',url:'https://github.com/mhanikbd/Transcribe-Studio---Extract-Audio-To-Text-in-Word-Excel-txt-PDF'},
@@ -240,8 +308,33 @@
 
   const consultationForm=document.getElementById('consultation-form');
   const formStatus=document.getElementById('form-status');
+  const scheduleOpen=document.getElementById('schedule-open');
+  const schedulePanel=document.getElementById('schedule-panel');
+  const scheduleDate=consultationForm.elements.meetingDate;
+  const scheduleLocation=schedulePanel.querySelector('.schedule-location');
+  const scheduleZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Local time';
+  const today=new Date();
+  scheduleDate.min=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+  document.getElementById('schedule-zone').textContent='Time zone · '+scheduleZone.replace(/_/g,' ');
+  function openSchedule(){
+    schedulePanel.hidden=false;
+    scheduleOpen.setAttribute('aria-expanded','true');
+    document.getElementById('schedule-title').focus();
+  }
+  scheduleOpen.addEventListener('click',openSchedule);
+  schedulePanel.querySelector('.schedule-back').addEventListener('click',()=>{
+    schedulePanel.hidden=true;
+    scheduleOpen.setAttribute('aria-expanded','false');
+    scheduleOpen.focus();
+  });
+  schedulePanel.querySelectorAll('[name="meetingType"]').forEach(radio=>radio.addEventListener('change',()=>{
+    scheduleLocation.hidden=radio.value!=='In person';
+    scheduleLocation.querySelector('input').disabled=scheduleLocation.hidden;
+  }));
+  scheduleLocation.querySelector('input').disabled=true;
   consultationForm.addEventListener('submit',event=>{
     event.preventDefault();
+    if(schedulePanel.hidden){openSchedule();return;}
     if(!consultationForm.reportValidity())return;
     const data=new FormData(consultationForm);
     const interests=data.getAll('interest');
@@ -255,6 +348,10 @@
       'WhatsApp: '+(String(data.get('whatsapp')||'').trim()||'Not provided'),
       'Company: '+(String(data.get('company')||'').trim()||'Not provided'),
       'Consultation areas: '+(interests.join(', ')||'Not selected'),
+      'Meeting type: '+String(data.get('meetingType')||''),
+      'Preferred date: '+String(data.get('meetingDate')||''),
+      'Preferred time: '+String(data.get('meetingTime')||'')+' ('+scheduleZone+')',
+      'Suggested location: '+(String(data.get('meetingLocation')||'').trim()||'Not provided'),
       '',String(data.get('message')||'').trim()
     ].join('\n');
     const body=encodeURIComponent(message);
@@ -266,6 +363,43 @@
       formStatus.textContent='WhatsApp is opening with your request. An email address is not configured yet.';
     }
   });
+
+  const footerStream=document.getElementById('footer-stream-text');
+  const footerMessages=[
+    'Turning ideas into technology. Transforming technology into impact.',
+    'My vision is to make complex work feel simple.',
+    'My mission is to make your work easier than ever.',
+    'Unlock AI powered solutions built around your needs.',
+    'Your goals. Your workflow. A custom solution for you.'
+  ];
+  if(footerStream&&'IntersectionObserver' in window&&!reducedMotion.matches){
+    let messageIndex=0,character=footerMessages[0].length,deleting=false,streamTimer=0,footerVisible=false;
+    function streamStep(){
+      if(!footerVisible||document.hidden||reducedMotion.matches)return;
+      const message=footerMessages[messageIndex];
+      character+=deleting?-1:1;
+      footerStream.textContent=message.slice(0,character);
+      let delay=deleting?18:36;
+      if(deleting&&character===0){deleting=false;messageIndex=(messageIndex+1)%footerMessages.length;delay=180;}
+      else if(!deleting&&character===message.length){deleting=true;delay=2600;}
+      streamTimer=setTimeout(streamStep,delay);
+    }
+    function syncFooterStream(){
+      clearTimeout(streamTimer);
+      if(reducedMotion.matches){
+        messageIndex=0;character=footerMessages[0].length;deleting=false;
+        footerStream.textContent=footerMessages[0];
+      }
+      if(footerVisible&&!document.hidden&&!reducedMotion.matches){
+        footerStream.classList.add('is-streaming');
+        streamTimer=setTimeout(streamStep,2600);
+      }else footerStream.classList.remove('is-streaming');
+    }
+    const footerObserver=new IntersectionObserver(entries=>{footerVisible=entries[0].isIntersecting;syncFooterStream();});
+    footerObserver.observe(footerStream);
+    document.addEventListener('visibilitychange',syncFooterStream);
+    reducedMotion.addEventListener('change',syncFooterStream);
+  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 

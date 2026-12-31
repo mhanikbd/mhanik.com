@@ -549,3 +549,65 @@ html::-webkit-scrollbar{display:none}
 @keyframes cue-heartbeat{0%,35%,100%{transform:scale(1)}12%{transform:scale(1.22)}22%{transform:scale(1)}28%{transform:scale(1.13)}}
 @keyframes cue-appear{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.page-progress .nav-progress-track i{transition:none}.scroll-cue-button,.scroll-cue-button svg{animation:none}}
+
+.welcome-guide{position:fixed;z-index:28;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 24px);padding:14px 34px 14px 14px;border:1px solid rgba(var(--accent-rgb),.4);border-radius:18px;background:var(--panel);color:var(--text);box-shadow:0 12px 42px rgba(0,0,0,.24),0 0 22px rgba(var(--accent-rgb),.13);animation:cue-appear .25s ease both}
+.welcome-guide[hidden]{display:none}
+.welcome-guide-avatar{position:relative;flex:none;margin-right:4px}
+.welcome-guide-avatar img{display:block;width:54px;height:54px;object-fit:cover;object-position:center 24%;border:2px solid var(--teal);border-radius:50%;background:#fff}
+.welcome-guide-wave{position:absolute;right:-10px;bottom:-4px;font-size:22px;transform-origin:70% 80%;animation:welcome-wave 2s ease-in-out infinite}
+.welcome-guide-content{min-width:0}
+.welcome-guide-content p{margin:0 0 7px;font:700 15px/1.35 var(--head);letter-spacing:-.02em}
+.welcome-guide form{display:flex;align-items:center;gap:7px}
+.welcome-guide-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.welcome-guide input{width:150px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--text);font:13px var(--head)}
+.welcome-guide form button{padding:9px 12px;border:0;border-radius:7px;background:var(--teal);color:var(--button-ink,#07131f);font:700 12px var(--head);white-space:nowrap;cursor:pointer}
+.welcome-guide-close{position:absolute;top:5px;right:7px;width:26px;height:26px;border:0;background:transparent;color:var(--muted);font-size:20px;cursor:pointer}
+.welcome-guide :is(input,button):focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@keyframes welcome-wave{0%,45%,100%{transform:rotate(0)}10%,30%{transform:rotate(18deg)}20%,40%{transform:rotate(-12deg)}}
+@media(max-width:480px){.welcome-guide{gap:10px;padding:12px 29px 12px 10px;bottom:10px}.welcome-guide-avatar img{width:42px;height:42px}.welcome-guide-wave{font-size:17px}.welcome-guide-content p{font-size:13px}.welcome-guide input{width:100%;flex:1}.welcome-guide form{gap:5px}.welcome-guide form button{padding:9px 8px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.welcome-guide,.welcome-guide-wave{animation:none}}
+
+.site-footer .footer-stream{position:relative;display:block;flex:1 1 220px;min-width:0;max-width:420px;min-height:2.8em;color:var(--body);line-height:1.4}
+.footer-stream-accessible{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.footer-stream .is-streaming::after{content:"";display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;background:var(--teal);animation:footer-caret 1s steps(2,start) infinite}
+@keyframes footer-caret{to{opacity:0}}
+@media(max-width:900px){.site-footer .footer-stream{flex-basis:100%;max-width:none;order:2;min-height:2.8em}}
+@media(prefers-reduced-motion:reduce){.footer-stream .is-streaming::after{animation:none}}
+
+/* A quiet vertical reading indicator. */
+.page-progress{width:auto;right:16px;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:auto}
+.page-progress-line{position:relative;width:3px;height:clamp(140px,34vh,290px);overflow:hidden;border-radius:4px;background:var(--line)}
+.page-progress-line i{position:absolute;top:0;left:0;width:100%;height:0;background:linear-gradient(180deg,var(--teal),var(--blue));border-radius:4px;transition:height .12s linear}
+.page-progress-connect{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font:600 11px var(--head);white-space:nowrap;transition:color .2s}
+.page-progress-connect span,.page-progress-connect:hover{color:var(--teal)}
+.page-progress-connect:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:2px}
+@media(max-width:900px){.page-progress{top:44%;bottom:auto;right:6px;transform:translateY(-50%);gap:7px}.page-progress-line{width:2px;height:110px}.page-progress-connect{font-size:9px;background:var(--bg);padding:3px 4px;border-radius:4px}}
+@media(prefers-reduced-motion:reduce){.page-progress-line i{transition:none}}
+
+/* Conversation scheduling preferences */
+.schedule-panel{position:relative;display:grid;gap:16px;padding:clamp(16px,2vw,24px);border:1px solid rgba(var(--accent-rgb),.25);border-radius:15px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.07),rgba(var(--accent-rgb),.015));backdrop-filter:blur(18px);color:var(--text)}
+.schedule-panel[hidden],.schedule-location[hidden]{display:none}
+.schedule-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.schedule-kicker{font:600 10px var(--mono);letter-spacing:.1em;color:var(--teal)}
+.schedule-heading h4{margin:3px 0 0;font:700 clamp(20px,2vw,27px)/1.2 var(--head);letter-spacing:-.04em}
+.schedule-back{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--body);cursor:pointer;font:600 12px var(--head)}
+.meeting-field{min-width:0;margin:0;padding:0;border:0}
+.meeting-field legend{margin-bottom:8px;color:var(--body);font:600 12px var(--head)}
+.meeting-cards{position:sticky;top:80px;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.meeting-card{position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--panel) 55%,transparent);color:var(--body);cursor:pointer;transition:border-color .2s,background .2s}
+.meeting-card:has(input:checked){border-color:var(--teal);background:rgba(var(--accent-rgb),.1);color:var(--text)}
+.meeting-card:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:2px}
+.meeting-card input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.meeting-card-icon{display:grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid rgba(var(--accent-rgb),.22);border-radius:8px;color:var(--teal)}
+.meeting-card-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.meeting-card b,.meeting-card small{display:block}.meeting-card b{font:700 14px var(--head)}.meeting-card small{font:11px var(--head);color:var(--muted)}
+.meeting-card i{width:10px;height:10px;flex:none;margin-left:auto;border:1px solid var(--muted);border-radius:50%}
+.meeting-card:has(input:checked) i{background:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--panel)}
+.schedule-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.schedule-times input{width:100%;min-width:0;color-scheme:inherit}
+.schedule-zone,.schedule-note{margin:0;color:var(--muted);font:12px/1.4 var(--head)}
+.schedule-submit{justify-self:start}
+.consultation-form:has(.schedule-panel:not([hidden])) .form-submit-row{display:none}
+.schedule-panel{grid-column:1/-1}
+@media(max-width:480px){.meeting-cards,.schedule-times{gap:6px}.meeting-card{padding:9px;gap:6px}.meeting-card-icon{width:25px;height:25px}.meeting-card small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.meeting-card{transition:none}}
