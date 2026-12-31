@@ -5,6 +5,7 @@
   const nav=document.querySelector('.nav-links');
   const compactHeader=document.getElementById('scroll-header');
   const compactCta=compactHeader.querySelector('.scroll-header-cta');
+  const contactSection=document.getElementById('contact');
   const appearanceDialog=document.getElementById('appearance-dialog');
   const appearanceClose=appearanceDialog.querySelector('.appearance-close');
   const appearanceOptions=[...appearanceDialog.querySelectorAll('[data-theme-choice]')];
@@ -141,7 +142,8 @@
   }
 
   function syncCompactHeader(){
-    const visible=window.scrollY>96;
+    // The bar's button leads to the contact section, so it steps aside there and leaves room for the form
+    const visible=window.scrollY>96&&contactSection.getBoundingClientRect().top>180;
     compactHeader.classList.toggle('is-visible',visible);
     compactHeader.setAttribute('aria-hidden',String(!visible));
     compactCta.tabIndex=visible?0:-1;
