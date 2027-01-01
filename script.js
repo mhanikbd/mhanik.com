@@ -6,9 +6,7 @@
   const compactHeader=document.getElementById('scroll-header');
   const compactCta=compactHeader.querySelector('.scroll-header-cta');
   const contactSection=document.getElementById('contact');
-  const appearanceDialog=document.getElementById('appearance-dialog');
-  const appearanceClose=appearanceDialog.querySelector('.appearance-close');
-  const appearanceOptions=[...appearanceDialog.querySelectorAll('[data-theme-choice]')];
+
   const themes={
     'editorial-warmth':{name:'Editorial Warmth',background:'#EFE7DA'},
     'nocturne-tech':{name:'Nocturne Tech',background:'#0B1120'},
@@ -20,67 +18,49 @@
     'soft-atmosphere':{name:'Soft Atmosphere',background:'#FAF7F2'},
     'brutalist-modern':{name:'Brutalist Modern',background:'#0D0D0D'},
     'brutalist-nocturne':{name:'Brutalist Nocturne',background:'#0D0D0D'},
-    'electric-cobalt':{name:'Electric Cobalt',background:'#1460B3'}
+    'electric-cobalt':{name:'Electric Cobalt',background:'#176BC2'}
   };
-  let storedTheme=null;
-  try{storedTheme=localStorage.getItem('mhanik-theme-v3')||localStorage.getItem('mhanik-theme-v2')}catch(_){storedTheme=null}
+  const fonts={
+    jakarta:'Plus Jakarta Sans',manrope:'Manrope',inter:'Inter Tight',
+    grotesk:'Space Grotesk',outfit:'Outfit',bricolage:'Bricolage Grotesque',
+    fraunces:'Fraunces',sora:'Sora',unbounded:'Unbounded'
+  };
+  const fontButton=document.getElementById('font-toggle');
+  function nextKey(options,current){
+    const keys=Object.keys(options);
+    return keys[(keys.indexOf(current)+1)%keys.length];
+  }
+  function saveChoice(key,value){try{localStorage.setItem(key,value)}catch(_){}}
+  function updateSwitchLabels(){
+    const theme=themes[root.dataset.theme];
+    const font=fonts[root.dataset.font];
+    themeButton.dataset.tooltip=theme.name;
+    themeButton.setAttribute('aria-label','Theme: '+theme.name+'. Switch to next theme');
+    fontButton.dataset.tooltip=font;
+    fontButton.setAttribute('aria-label','Font: '+font+'. Switch to next font');
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.content=theme.background;
+  }
+  let storedTheme=null,storedFont=null;
+  try{
+    storedTheme=localStorage.getItem('mhanik-theme-v3')||localStorage.getItem('mhanik-theme-v2');
+    storedFont=localStorage.getItem('mhanik-font-v1');
+  }catch(_){}
   if(storedTheme==='light')storedTheme='classic-executive';
   if(storedTheme==='dark')storedTheme='nocturne-tech';
   root.dataset.theme=Object.hasOwn(themes,storedTheme)?storedTheme:'nocturne-tech';
-  updateThemeLabel();
-  syncAppearanceOptions();
-
+  root.dataset.font=Object.hasOwn(fonts,storedFont)?storedFont:'jakarta';
+  updateSwitchLabels();
   themeButton.addEventListener('click',()=>{
-    appearanceDialog.showModal();
-    themeButton.setAttribute('aria-expanded','true');
-    const active=appearanceOptions.find(option=>option.dataset.themeChoice===root.dataset.theme);
-    (active||appearanceClose).focus();
+    root.dataset.theme=nextKey(themes,root.dataset.theme);
+    saveChoice('mhanik-theme-v3',root.dataset.theme);
+    updateSwitchLabels();
   });
-  appearanceClose.addEventListener('click',()=>appearanceDialog.close());
-  appearanceDialog.addEventListener('close',()=>themeButton.setAttribute('aria-expanded','false'));
-  appearanceDialog.addEventListener('click',event=>{if(event.target===appearanceDialog)appearanceDialog.close()});
-  appearanceOptions.forEach(option=>option.addEventListener('click',()=>{
-    const theme=option.dataset.themeChoice;
-    if(!Object.hasOwn(themes,theme))return;
-    root.dataset.theme=theme;
-    try{localStorage.setItem('mhanik-theme-v3',theme)}catch(_){}
-    updateThemeLabel();syncAppearanceOptions();appearanceDialog.close();
-  }));
-
-  function syncAppearanceOptions(){appearanceOptions.forEach(option=>option.setAttribute('aria-pressed',String(option.dataset.themeChoice===root.dataset.theme)))}
-  function updateThemeLabel(){
-    const theme=themes[root.dataset.theme]||themes['nocturne-tech'];
-    themeButton.setAttribute('aria-label','Theme: '+theme.name+'. Change theme');
-    themeButton.title='Theme · '+theme.name;
-    document.querySelector('meta[name="theme-color"]').content=theme.background;
-  }
-
-  // Font switcher: the choice is saved in the visitor's browser and set early in the page head
-  const fontButton=document.getElementById('font-toggle');
-  const fontDialog=document.getElementById('font-dialog');
-  const fontOptions=[...fontDialog.querySelectorAll('[data-font-choice]')];
-  applyFont(root.dataset.font);
   fontButton.addEventListener('click',()=>{
-    fontDialog.showModal();
-    fontButton.setAttribute('aria-expanded','true');
-    fontOptions.find(option=>option.dataset.fontChoice===root.dataset.font).focus();
+    root.dataset.font=nextKey(fonts,root.dataset.font);
+    saveChoice('mhanik-font-v1',root.dataset.font);
+    updateSwitchLabels();
   });
-  fontDialog.querySelector('.appearance-close').addEventListener('click',()=>fontDialog.close());
-  fontDialog.addEventListener('close',()=>fontButton.setAttribute('aria-expanded','false'));
-  fontDialog.addEventListener('click',event=>{if(event.target===fontDialog)fontDialog.close()});
-  fontOptions.forEach(option=>option.addEventListener('click',()=>{
-    applyFont(option.dataset.fontChoice);
-    try{localStorage.setItem('mhanik-font-v1',option.dataset.fontChoice)}catch(_){}
-    fontDialog.close();
-  }));
-  function applyFont(choice){
-    const current=fontOptions.find(option=>option.dataset.fontChoice===choice)||fontOptions[0];
-    const name=current.querySelector('b').textContent;
-    root.dataset.font=current.dataset.fontChoice;
-    fontOptions.forEach(option=>option.setAttribute('aria-pressed',String(option===current)));
-    fontButton.setAttribute('aria-label','Font: '+name+'. Change font');
-    fontButton.title='Font · '+name;
-  }
 
   menuButton.addEventListener('click', () => {
     const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
