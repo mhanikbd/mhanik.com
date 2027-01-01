@@ -394,7 +394,12 @@
     {kicker:'CONCEPT TO DEFINE',title:'AI-PARK',copy:'An area reserved for the AI-PARK concept. Add its scope and supporting material when ready.',a:'Scope',b:'Use case',c:'Review',url:null},
     {kicker:'PERSONAL PROJECT',title:'Transcribe Studio',copy:'Whisper turns audio into text. You review, then export.',a:'Audio input',b:'Transcribe & review',c:'Document export',url:'https://github.com/mhanikbd/Transcribe-Studio---Extract-Audio-To-Text-in-Word-Excel-txt-PDF'},
     {kicker:'PERSONAL PROJECT',title:'ReelsMaker',copy:'Edit on a timeline, export with WebCodecs. Depends on browser support.',a:'Media assets',b:'Browser timeline',c:'Video export',url:'https://github.com/mhanikbd/ReelsMaker'}
-  ];
+  ,
+{"kicker": "ILLUSTRATIVE WORKFLOW", "title": "Laundry Service for SMEs", "copy": "A service workflow for receiving laundry orders, tracking progress and coordinating collection or delivery.", "a": "Order intake", "b": "Service tracking", "c": "Handover", "url": null},
+{"kicker": "ILLUSTRATIVE WORKFLOW", "title": "E-Commerce Website", "copy": "A digital storefront connecting product discovery, cart and checkout with order management.", "a": "Product catalog", "b": "Checkout", "c": "Order management", "url": null},
+{"kicker": "ILLUSTRATIVE WORKFLOW", "title": "Portfolios & Rebranding", "copy": "A digital identity workflow spanning discovery, brand direction and a responsive portfolio or business website.", "a": "Discovery", "b": "Brand direction", "c": "Website launch", "url": null},
+{"kicker": "ILLUSTRATIVE WORKFLOW", "title": "Project Governance & Delivery", "copy": "A workflow for project governance, delivery monitoring, status reporting and management follow-through.", "a": "Project plan", "b": "Delivery tracking", "c": "Status reporting", "url": null}
+];
   const benchTabs=[...document.querySelectorAll('[data-bench]')];
   benchTabs.forEach((button,index)=>button.tabIndex=index===0?0:-1);
   benchTabs.forEach((button,index)=>button.addEventListener('click',()=>{const item=workbench[index];if(!item)return;benchTabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});document.getElementById('bench-panel').setAttribute('aria-labelledby',`bench-tab-${index}`);for(const [id,value] of [['bench-kicker',item.kicker],['bench-title',item.title],['bench-copy',item.copy],['bench-node-a',item.a],['bench-node-b',item.b],['bench-node-c',item.c]])document.getElementById(id).textContent=value;const link=document.getElementById('bench-link');link.hidden=!item.url;if(item.url)link.href=item.url;else link.removeAttribute('href');}));

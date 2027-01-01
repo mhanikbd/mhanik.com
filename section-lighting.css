@@ -58,7 +58,7 @@
   font-size: clamp(15px, 1.4vw, 19px);
   line-height: 1.6;
 }
-:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas) {
+:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform) {
   position: relative;
   border: 1px solid color-mix(in srgb, var(--section-light) 19%, var(--line));
   border-radius: 16px;
@@ -68,7 +68,7 @@
 #about .about-intro, #about .about-aside, #ai-lab .lab-areas {
   padding: clamp(20px, 2.5vw, 34px);
 }
-:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas)::after {
+:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -78,16 +78,16 @@
   opacity: 0;
   transition: opacity .25s ease;
 }
-:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas):is(:hover, :focus-within) {
+:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform):is(:hover, :focus-within) {
   border-color: color-mix(in srgb, var(--section-light) 65%, var(--line));
   box-shadow: 0 12px 38px color-mix(in srgb, var(--section-light) 10%, transparent);
 }
-:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas):is(:hover, :focus-within)::after { opacity: 1; }
+:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform):is(:hover, :focus-within)::after { opacity: 1; }
 #about .about-grid { align-items: stretch; gap: clamp(14px, 2vw, 28px); }
 #ai-lab .lab-areas { margin-top: 24px; }
 @media (prefers-reduced-motion: reduce) {
-  :is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas),
-  :is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas)::after { transition: none; }
+  :is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform),
+  :is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform)::after { transition: none; }
 }
 
 /* Support sections with an existing heading note */

@@ -1,6 +1,6 @@
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer: fine)').matches) return;
-  const cards = ':is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas)';
+  const cards = ':is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform)';
   document.querySelectorAll('#about, #work, #ai-lab').forEach(section => {
     section.addEventListener('pointermove', event => {
       const card = event.target.closest(cards);
