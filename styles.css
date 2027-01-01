@@ -611,3 +611,21 @@ html::-webkit-scrollbar{display:none}
 .schedule-panel{grid-column:1/-1}
 @media(max-width:480px){.meeting-cards,.schedule-times{gap:6px}.meeting-card{padding:9px;gap:6px}.meeting-card-icon{width:25px;height:25px}.meeting-card small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.meeting-card{transition:none}}
+
+body:has(.scroll-cue-button:not([hidden])) .welcome-guide{bottom:76px}
+.scroll-cue-button{white-space:nowrap;max-width:calc(100% - 24px);padding:9px 15px;gap:8px;border-color:rgba(var(--accent-rgb),.34)}
+@media(max-width:480px){body:has(.scroll-cue-button:not([hidden])) .welcome-guide{bottom:68px}.scroll-cue-button{font-size:12px;padding:8px 12px}}
+
+#professional-portrait{scroll-margin-top:8px}
+
+/* Product areas and workbench categories */
+.lab-areas{margin-top:24px;padding:16px 0;border-top:1px solid var(--line)}
+.lab-areas h3{margin:0;color:var(--text);font:700 18px var(--head)}
+.lab-areas p{margin:4px 0 12px;color:var(--muted);font:13px var(--head)}
+.lab-area-links,.workbench-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.lab-area-links a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(var(--accent-rgb),.035);color:var(--text);font:600 12px var(--head)}
+.lab-area-links a span{color:var(--teal)}
+.lab-area-links a:hover{border-color:var(--teal)}
+.workbench-tabs{overflow:visible}
+#bench-link[hidden]{display:none}
+@media(max-width:650px){.workbench-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.workbench-tabs button{flex:none}.lab-area-links{gap:6px}}

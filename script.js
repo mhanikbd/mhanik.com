@@ -107,15 +107,15 @@
   let guideDismissed=false;
   function scheduleWelcomeGuide(){
     clearTimeout(guideTimer);
-    if(guideDismissed)return;
     if(!welcomeGuide.contains(document.activeElement))welcomeGuide.hidden=true;
+    if(guideDismissed)return;
     guideTimer=setTimeout(()=>{
       const current=findEntryAtReadingLine();
       if(document.documentElement.classList.contains('ny')){scheduleWelcomeGuide();return;}
       if(!current||current.target.id==='contact')return;
-      scrollCue.hidden=true;
+      guideDismissed=true;
       welcomeGuide.hidden=false;
-    },5000);
+    },4000);
   }
   welcomeGuide.querySelector('.welcome-guide-close').addEventListener('click',()=>{
     guideDismissed=true;
@@ -135,17 +135,49 @@
     window.location.hash='contact';
   });
   let cueTimer=0;
+  let mobilePortraitVisited=false;
+  let scrollAnimation=0;
+  const invitations={
+    top:'Come explore with me',
+    'professional-portrait':'Meet Mehedi',
+    about:'Get to know me',
+    experience:'Explore my career journey',
+    work:'Discover my banking work',
+    lifecycle:'Explore my delivery approach',
+    'ai-lab':'Discover my AI experiments',
+    workbench:'Explore my workbench',
+    capabilities:'Explore my capabilities',
+    insights:'Read my product insights',
+    contact:'Let’s connect'
+  };
+  function setInvitation(id){
+    const label=invitations[id]||'Continue exploring with me';
+    scrollCue.href='#'+id;
+    scrollCue.querySelector('span').textContent=label;
+    scrollCue.setAttribute('aria-label',label);
+  }
   function scheduleScrollCue(){
     clearTimeout(cueTimer);
     scrollCue.hidden=true;
-    if(!welcomeGuide.hidden)return;
     cueTimer=setTimeout(()=>{
       const current=findEntryAtReadingLine();
       const next=sectionEntries[sectionEntries.indexOf(current)+1];
       if(document.documentElement.classList.contains('ny')){scheduleScrollCue();return;}
+      const portrait=document.getElementById('professional-portrait');
+      if(portrait&&window.matchMedia('(max-width: 900px)').matches&&current?.target.id==='top'&&!mobilePortraitVisited){
+        if(portrait.getBoundingClientRect().top>120){
+          setInvitation('professional-portrait');
+          scrollCue.hidden=false;
+          return;
+        }
+        mobilePortraitVisited=true;
+      }
       if(!next)return;
-      scrollCue.href='#'+next.target.id;
-      scrollCue.setAttribute('aria-label','Scroll to '+next.link.textContent.replace(/↗/g,'').trim());
+      if(current?.target.id==='top'){
+        scrollCue.href='#'+next.target.id;
+        scrollCue.querySelector('span').textContent=invitations.top;
+        scrollCue.setAttribute('aria-label',invitations.top);
+      }else setInvitation(next.target.id);
       scrollCue.hidden=false;
     },3000);
   }
@@ -211,7 +243,42 @@
   }));
   window.addEventListener('scroll',scheduleWelcomeGuide,{passive:true});
   window.addEventListener('scroll',scheduleScrollCue,{passive:true});
-  scrollCue.addEventListener('click',()=>{scrollCue.hidden=true;clearTimeout(cueTimer);});
+  scrollCue.addEventListener('click',event=>{
+    const target=document.getElementById(scrollCue.hash.slice(1));
+    if(!target)return;
+    event.preventDefault();
+    if(scrollCue.hash==='#professional-portrait')mobilePortraitVisited=true;
+    scrollCue.hidden=true;welcomeGuide.hidden=true;clearTimeout(cueTimer);
+    cancelAnimationFrame(scrollAnimation);
+    const start=window.scrollY;
+    const destination=Math.max(0,Math.min(document.documentElement.scrollHeight-window.innerHeight,target.getBoundingClientRect().top+start-92));
+    const hash=scrollCue.hash;
+    function completeScroll(){
+      scrollAnimation=0;
+      const previous=window.location.href;
+      if(window.location.hash!==hash){
+        history.pushState(null,'',hash);
+        window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL:previous,newURL:window.location.href}));
+      }
+      scheduleScrollCue();
+    }
+    if(reducedMotion.matches){window.scrollTo(0,destination);completeScroll();return;}
+    const duration=Math.min(1400,Math.max(650,Math.abs(destination-start)*.55));
+    let started;
+    function frame(time){
+      if(started===undefined)started=time;
+      const t=Math.min(1,(time-started)/duration);
+      const ease=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+      window.scrollTo(0,start+(destination-start)*ease);
+      if(t<1)scrollAnimation=requestAnimationFrame(frame);
+      else completeScroll();
+    }
+    scrollAnimation=requestAnimationFrame(frame);
+  });
+  function interruptCueScroll(){if(scrollAnimation){cancelAnimationFrame(scrollAnimation);scrollAnimation=0;scheduleScrollCue();}}
+  window.addEventListener('wheel',interruptCueScroll,{passive:true});
+  window.addEventListener('touchstart',interruptCueScroll,{passive:true});
+  window.addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))interruptCueScroll();});
   scheduleScrollCue();
   scheduleWelcomeGuide();
   window.addEventListener('scroll',queueNavigationUpdate,{passive:true});
@@ -297,14 +364,20 @@
   }
 
   const workbench=[
+    {kicker:'ILLUSTRATIVE WORKFLOW',title:'eKYC',copy:'A high-level view of identity information collection, review and an onboarding decision. Project details can be added when available.',a:'Identity details',b:'Review',c:'Decision',url:null},
+    {kicker:'ILLUSTRATIVE WORKFLOW',title:'Digital Onboarding',copy:'A conceptual customer journey from application and document review to account activation.',a:'Application',b:'Review',c:'Activation',url:null},
     {kicker:'TEAM PROJECT',title:'Digital Lending Platform',copy:'Next.js portal, Spring Boot backend, PostgreSQL. Rules live in configuration.',a:'Web portal',b:'Business services',c:'Data & integrations',url:'https://github.com/mhanikbd/Digital_Lending_Platform'},
+    {kicker:'ILLUSTRATIVE WORKFLOW',title:'AML & CFT',copy:'A high-level view of screening, case review and follow-up in financial crime compliance.',a:'Screening',b:'Case review',c:'Follow-up',url:null},
+    {kicker:'CONCEPT TO DEFINE',title:'AI-PARK',copy:'An area reserved for the AI-PARK concept. Add its scope and supporting material when ready.',a:'Scope',b:'Use case',c:'Review',url:null},
     {kicker:'PERSONAL PROJECT',title:'Transcribe Studio',copy:'Whisper turns audio into text. You review, then export.',a:'Audio input',b:'Transcribe & review',c:'Document export',url:'https://github.com/mhanikbd/Transcribe-Studio---Extract-Audio-To-Text-in-Word-Excel-txt-PDF'},
     {kicker:'PERSONAL PROJECT',title:'ReelsMaker',copy:'Edit on a timeline, export with WebCodecs. Depends on browser support.',a:'Media assets',b:'Browser timeline',c:'Video export',url:'https://github.com/mhanikbd/ReelsMaker'}
   ];
   const benchTabs=[...document.querySelectorAll('[data-bench]')];
   benchTabs.forEach((button,index)=>button.tabIndex=index===0?0:-1);
-  benchTabs.forEach((button,index)=>button.addEventListener('click',()=>{const item=workbench[index];if(!item)return;benchTabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});document.getElementById('bench-panel').setAttribute('aria-labelledby',`bench-tab-${index}`);for(const [id,value] of [['bench-kicker',item.kicker],['bench-title',item.title],['bench-copy',item.copy],['bench-node-a',item.a],['bench-node-b',item.b],['bench-node-c',item.c]])document.getElementById(id).textContent=value;document.getElementById('bench-link').href=item.url;}));
+  benchTabs.forEach((button,index)=>button.addEventListener('click',()=>{const item=workbench[index];if(!item)return;benchTabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});document.getElementById('bench-panel').setAttribute('aria-labelledby',`bench-tab-${index}`);for(const [id,value] of [['bench-kicker',item.kicker],['bench-title',item.title],['bench-copy',item.copy],['bench-node-a',item.a],['bench-node-b',item.b],['bench-node-c',item.c]])document.getElementById(id).textContent=value;const link=document.getElementById('bench-link');link.hidden=!item.url;if(item.url)link.href=item.url;else link.removeAttribute('href');}));
   benchTabs.forEach((button,index)=>button.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?benchTabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+benchTabs.length)%benchTabs.length;benchTabs[next].focus();benchTabs[next].click();}));
+  document.querySelectorAll('[data-open-bench]').forEach(link=>link.addEventListener('click',()=>benchTabs[Number(link.dataset.openBench)]?.click()));
+  benchTabs[0]?.click();
 
   const consultationForm=document.getElementById('consultation-form');
   const formStatus=document.getElementById('form-status');
