@@ -1,12 +1,12 @@
 /* Centered editorial headings and responsive light fields */
-:is(#about, #work, #ai-lab) {
+:is(#about, #work, #products, #ai-lab) {
   --section-light: #59dcff;
   position: relative;
   isolation: isolate;
 }
 #work { --section-light: #a89aff; }
 #ai-lab { --section-light: #4cdbb3; }
-:is(#about, #work, #ai-lab)::before {
+:is(#about, #work, #products, #ai-lab)::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -16,7 +16,7 @@
     radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--section-light) 12%, transparent), transparent 48%),
     radial-gradient(ellipse at 95% 55%, color-mix(in srgb, var(--section-light) 6%, transparent), transparent 35%);
 }
-:is(#about, #work, #ai-lab) .section-heading {
+:is(#about, #work, #products, #ai-lab) .section-heading {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -24,7 +24,7 @@
   gap: 12px;
   margin: 0 auto clamp(28px, 4vw, 58px);
 }
-:is(#about, #work, #ai-lab) .section-heading .eyebrow {
+:is(#about, #work, #products, #ai-lab) .section-heading .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -37,7 +37,7 @@
   font: 600 11px/1.5 ui-monospace, monospace;
   letter-spacing: .1em;
 }
-:is(#about, #work, #ai-lab) .section-heading .eyebrow::before {
+:is(#about, #work, #products, #ai-lab) .section-heading .eyebrow::before {
   content: "";
   width: 7px;
   height: 7px;
@@ -45,7 +45,7 @@
   background: var(--section-light);
   box-shadow: 0 0 12px var(--section-light);
 }
-:is(#about, #work, #ai-lab) .section-heading h2 {
+:is(#about, #work, #products, #ai-lab) .section-heading h2 {
   margin: 0;
   font-size: clamp(36px, 4.3vw, 64px);
   line-height: 1.08;
@@ -58,7 +58,7 @@
   font-size: clamp(15px, 1.4vw, 19px);
   line-height: 1.6;
 }
-:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform) {
+:is(#about, #work, #products, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform) {
   position: relative;
   border: 1px solid color-mix(in srgb, var(--section-light) 19%, var(--line));
   border-radius: 16px;
@@ -68,7 +68,7 @@
 #about .about-intro, #about .about-aside, #ai-lab .lab-areas {
   padding: clamp(20px, 2.5vw, 34px);
 }
-:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform)::after {
+:is(#about, #work, #products, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -78,26 +78,26 @@
   opacity: 0;
   transition: opacity .25s ease;
 }
-:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform):is(:hover, :focus-within) {
+:is(#about, #work, #products, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform):is(:hover, :focus-within) {
   border-color: color-mix(in srgb, var(--section-light) 65%, var(--line));
   box-shadow: 0 12px 38px color-mix(in srgb, var(--section-light) 10%, transparent);
 }
-:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform):is(:hover, :focus-within)::after { opacity: 1; }
+:is(#about, #work, #products, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform):is(:hover, :focus-within)::after { opacity: 1; }
 #about .about-grid { align-items: stretch; gap: clamp(14px, 2vw, 28px); }
 #ai-lab .lab-areas { margin-top: 24px; }
 @media (prefers-reduced-motion: reduce) {
-  :is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform),
-  :is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform)::after { transition: none; }
+  :is(#about, #work, #products, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform),
+  :is(#about, #work, #products, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas, .work-project, .aml-platform)::after { transition: none; }
 }
 
 /* Support sections with an existing heading note */
-:is(#about, #work, #ai-lab) .section-heading > div:not(.eyebrow) {
+:is(#about, #work, #products, #ai-lab) .section-heading > div:not(.eyebrow) {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
 }
-:is(#about, #work, #ai-lab) .section-heading .heading-note {
+:is(#about, #work, #products, #ai-lab) .section-heading .heading-note {
   max-width: 650px;
   margin: 0 auto;
   text-align: center;
@@ -108,7 +108,7 @@
   to { background-position: 60% 4%, 90% 65%; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is(#about, #work, #ai-lab)::before {
+  :is(#about, #work, #products, #ai-lab)::before {
     background-size: 140% 140%;
     animation: section-light-drift 12s ease-in-out infinite alternate;
   }

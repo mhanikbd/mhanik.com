@@ -148,6 +148,7 @@
     work:'Discover my banking work',
     lifecycle:'Explore my delivery approach',
     'ai-lab':'Discover my AI experiments',
+    products:'Explore products and solutions',
     workbench:'Explore my workbench',
     capabilities:'Explore my capabilities',
     insights:'Read my product insights',
@@ -379,6 +380,12 @@
 {"kicker": "ILLUSTRATIVE WORKFLOW", "title": "E-Commerce Website", "copy": "A digital storefront connecting product discovery, cart and checkout with order management.", "a": "Product catalog", "b": "Checkout", "c": "Order management", "url": null},
 {"kicker": "ILLUSTRATIVE WORKFLOW", "title": "Portfolios & Rebranding", "copy": "A digital identity workflow spanning discovery, brand direction and a responsive portfolio or business website.", "a": "Discovery", "b": "Brand direction", "c": "Website launch", "url": null},
 {"kicker": "ILLUSTRATIVE WORKFLOW", "title": "Project Governance & Delivery", "copy": "A workflow for project governance, delivery monitoring, status reporting and management follow-through.", "a": "Project plan", "b": "Delivery tracking", "c": "Status reporting", "url": null}
+,
+{kicker:'ILLUSTRATIVE WORKFLOW',title:'AI Discovery for Document Analysis & Reporting',copy:'An AI-assisted workflow for reviewing documents, extracting relevant information and preparing structured reports for human review.',a:'Document intake',b:'AI analysis',c:'Report review',url:null}
+,
+{kicker:'PRODUCT CONCEPT',title:'AI Meeting Intelligence',copy:'Turn meeting transcripts into reviewed summaries, decisions and action items for delivery teams.',a:'Meeting transcript',b:'AI summary',c:'Action review',url:null},
+{kicker:'PRODUCT CONCEPT',title:'AI Content Studio',copy:'Explore AI-assisted captions and content drafts for short videos and digital brand campaigns.',a:'Media input',b:'Draft content',c:'Editor review',url:null},
+{kicker:'PRODUCT CONCEPT',title:'AI Knowledge Assistant',copy:'Help teams find answers across internal documents with source references and human review.',a:'Knowledge sources',b:'Question & answer',c:'Source review',url:null}
 ];
   const benchTabs=[...document.querySelectorAll('[data-bench]')];
   benchTabs.forEach((button,index)=>button.tabIndex=index===0?0:-1);
