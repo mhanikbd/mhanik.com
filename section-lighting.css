@@ -1,0 +1,115 @@
+/* Centered editorial headings and responsive light fields */
+:is(#about, #work, #ai-lab) {
+  --section-light: #59dcff;
+  position: relative;
+  isolation: isolate;
+}
+#work { --section-light: #a89aff; }
+#ai-lab { --section-light: #4cdbb3; }
+:is(#about, #work, #ai-lab)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--section-light) 12%, transparent), transparent 48%),
+    radial-gradient(ellipse at 95% 55%, color-mix(in srgb, var(--section-light) 6%, transparent), transparent 35%);
+}
+:is(#about, #work, #ai-lab) .section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  margin: 0 auto clamp(28px, 4vw, 58px);
+}
+:is(#about, #work, #ai-lab) .section-heading .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--section-light) 42%, var(--line));
+  border-radius: 99px;
+  color: var(--accent, #00e5ff);
+  background: color-mix(in srgb, var(--section-light) 7%, var(--panel-2));
+  font: 600 11px/1.5 ui-monospace, monospace;
+  letter-spacing: .1em;
+}
+:is(#about, #work, #ai-lab) .section-heading .eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--section-light);
+  box-shadow: 0 0 12px var(--section-light);
+}
+:is(#about, #work, #ai-lab) .section-heading h2 {
+  margin: 0;
+  font-size: clamp(36px, 4.3vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.section-intro {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: clamp(15px, 1.4vw, 19px);
+  line-height: 1.6;
+}
+:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas) {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--section-light) 19%, var(--line));
+  border-radius: 16px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--section-light) 6%, transparent), transparent 55%), var(--panel-2);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+#about .about-intro, #about .about-aside, #ai-lab .lab-areas {
+  padding: clamp(20px, 2.5vw, 34px);
+}
+:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(360px circle at var(--light-x, 50%) var(--light-y, 0%), color-mix(in srgb, var(--section-light) 17%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas):is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--section-light) 65%, var(--line));
+  box-shadow: 0 12px 38px color-mix(in srgb, var(--section-light) 10%, transparent);
+}
+:is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas):is(:hover, :focus-within)::after { opacity: 1; }
+#about .about-grid { align-items: stretch; gap: clamp(14px, 2vw, 28px); }
+#ai-lab .lab-areas { margin-top: 24px; }
+@media (prefers-reduced-motion: reduce) {
+  :is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas),
+  :is(#about, #work, #ai-lab) :is(.about-intro, .about-aside, .case-card, .project-card, .lab-areas)::after { transition: none; }
+}
+
+/* Support sections with an existing heading note */
+:is(#about, #work, #ai-lab) .section-heading > div:not(.eyebrow) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+:is(#about, #work, #ai-lab) .section-heading .heading-note {
+  max-width: 650px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--muted);
+}
+@keyframes section-light-drift {
+  from { background-position: 40% 0%, 100% 55%; }
+  to { background-position: 60% 4%, 90% 65%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(#about, #work, #ai-lab)::before {
+    background-size: 140% 140%;
+    animation: section-light-drift 12s ease-in-out infinite alternate;
+  }
+}
