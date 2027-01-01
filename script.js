@@ -105,18 +105,40 @@
   const welcomeName=document.getElementById('welcome-guide-name');
   let guideTimer=0;
   let guideDismissed=false;
+  let guideSection=null;
+  let heroEligible=window.scrollY<=2&&(!location.hash||location.hash==='#top');
+  const guideShown=new Set();
+  const guideDelays={top:10000,experience:4000,contact:2000};
   function scheduleWelcomeGuide(){
-    clearTimeout(guideTimer);
-    if(!welcomeGuide.contains(document.activeElement))welcomeGuide.hidden=true;
-    if(guideDismissed)return;
-    guideTimer=setTimeout(()=>{
-      const current=findEntryAtReadingLine();
-      if(document.documentElement.classList.contains('ny')){scheduleWelcomeGuide();return;}
-      if(!current||current.target.id==='contact')return;
-      guideDismissed=true;
+    if(window.scrollY>2)heroEligible=false;
+    const section=findEntryAtReadingLine()?.target.id;
+    if(section!==guideSection){
+      clearTimeout(guideTimer);
+      guideTimer=0;
+      guideSection=section;
+      welcomeGuide.hidden=true;
+    }
+    if(guideDismissed||document.hidden||!section||guideShown.has(section))return;
+    if(!(section in guideDelays)||(section==='top'&&!heroEligible))return;
+    if(guideTimer)return;
+    guideTimer=setTimeout(function showWhenReady(){
+      guideTimer=0;
+      if(guideDismissed||document.hidden||findEntryAtReadingLine()?.target.id!==section)return;
+      if(section==='top'&&!heroEligible)return;
+      if(document.documentElement.classList.contains('ny')){
+        guideTimer=setTimeout(showWhenReady,1000);
+        return;
+      }
+      guideShown.add(section);
       welcomeGuide.hidden=false;
-    },4000);
+    },guideDelays[section]);
   }
+  document.addEventListener('visibilitychange',()=>{
+    clearTimeout(guideTimer);
+    guideTimer=0;
+    if(document.hidden)welcomeGuide.hidden=true;
+    else scheduleWelcomeGuide();
+  });
   welcomeGuide.querySelector('.welcome-guide-close').addEventListener('click',()=>{
     guideDismissed=true;
     clearTimeout(guideTimer);
@@ -133,6 +155,7 @@
     clearTimeout(guideTimer);
     welcomeGuide.hidden=true;
     window.location.hash='contact';
+    document.querySelector('#consultation-form input[name=name]')?.focus({preventScroll:true});
   });
   let cueTimer=0;
   let mobilePortraitVisited=false;

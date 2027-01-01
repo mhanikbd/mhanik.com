@@ -1,0 +1,36 @@
+.competencies { margin-top: clamp(48px, 7vw, 100px); padding-top: clamp(32px, 5vw, 72px); border-top: 1px solid var(--line); }
+.competencies-head { max-width: 810px; margin: 0 auto clamp(26px, 4vw, 52px); text-align: center; }
+.competencies-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--accent, #00e5ff); font: 600 11px/1.5 ui-monospace, monospace; letter-spacing: .1em; }
+.competencies-head h3 { margin: 15px 0 9px; font-size: clamp(28px, 3.5vw, 52px); line-height: 1.08; letter-spacing: -.045em; }
+.competencies-head p { margin: 0 auto; max-width: 630px; color: var(--muted); font-size: clamp(15px, 1.4vw, 19px); }
+.competencies-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(18px, 2.5vw, 36px); align-items: start; }
+.competency-stage { position: relative; overflow: hidden; border: 1px solid #30455e; border-radius: 22px; color: #f1f7ff; background: radial-gradient(ellipse at 50% 40%, #172b43 0%, #101c2d 55%, #0b1422 100%); }
+.competency-stage-top { display: flex; align-items: center; justify-content: space-between; padding: 17px 20px 0; color: #a9bdd3; font: 600 10px/1.4 ui-monospace, monospace; letter-spacing: .12em; }
+.competency-stage-top span:last-child { display: flex; align-items: center; gap: 7px; }
+.competency-stage-top span:last-child:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #48e2c5; box-shadow: 0 0 12px #48e2c5; }
+.competency-art { display: block; width: 100%; height: auto; }
+.competency-art .competency-node { opacity: .68; transition: opacity .3s, filter .3s; }
+.competency-art .signal { stroke-dasharray: 4 15; animation: competency-flow 2.6s linear infinite; }
+.competency-art .node-halo { opacity: 0; transition: opacity .3s; }
+.competencies[data-active="0"] .node-0, .competencies[data-active="1"] .node-1, .competencies[data-active="2"] .node-2, .competencies[data-active="3"] .node-3, .competencies[data-active="4"] .node-4 { opacity: 1; filter: drop-shadow(0 0 6px var(--node-color)); }
+.competencies[data-active="0"] .node-0 .node-halo, .competencies[data-active="1"] .node-1 .node-halo, .competencies[data-active="2"] .node-2 .node-halo, .competencies[data-active="3"] .node-3 .node-halo, .competencies[data-active="4"] .node-4 .node-halo { opacity: .8; }
+.competency-detail { display: grid; gap: 4px; margin: 0 16px 16px; padding: 14px 16px; border: 1px solid #344b64; border-radius: 12px; background: #152539; }
+.competency-detail small { color: #7de5f7; font: 600 10px/1.4 ui-monospace, monospace; letter-spacing: .1em; }
+.competency-detail strong { color: #f2f7ff; font-size: 16px; }
+.competency-detail p { margin: 0; color: #b9cce0; font-size: 13px; line-height: 1.5; }
+.competency-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.competency-card { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 9px; min-width: 0; padding: clamp(15px, 1.6vw, 22px); border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(145deg, color-mix(in srgb, var(--tone) 9%, transparent), transparent 65%), var(--panel-2); color: var(--text); text-align: left; cursor: pointer; transition: border-color .25s, transform .25s, box-shadow .25s; }
+.competency-card:last-child { grid-column: 1 / -1; }
+.competency-card:hover, .competency-card[aria-pressed="true"] { border-color: var(--tone); box-shadow: 0 8px 28px color-mix(in srgb, var(--tone) 13%, transparent); }
+.competency-card:hover { transform: translateY(-2px); }
+.competency-card:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; }
+.competency-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.competency-icon { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 10px; color: var(--tone); background: color-mix(in srgb, var(--tone) 13%, transparent); }
+.competency-icon svg { width: 25px; height: 25px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.competency-tag { padding: 3px 7px; border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent); border-radius: 99px; color: var(--tone); font: 600 9px/1.4 ui-monospace, monospace; letter-spacing: .04em; }
+.competency-card strong { font-size: clamp(15px, 1.35vw, 20px); line-height: 1.25; }
+.competency-card .competency-copy { color: var(--muted); font-size: 14px; line-height: 1.55; }
+@keyframes competency-flow { to { stroke-dashoffset: -38; } }
+@media (max-width: 900px) { .competencies-layout { grid-template-columns: 1fr; } .competency-stage { max-width: 660px; width: 100%; margin-inline: auto; } }
+@media (max-width: 520px) { .competency-cards { grid-template-columns: 1fr; } .competency-card:last-child { grid-column: auto; } .competency-stage { border-radius: 15px; } }
+@media (prefers-reduced-motion: reduce) { .competency-art .signal { animation: none; } .competency-card, .competency-art .competency-node { transition: none; } .competency-card:hover { transform: none; } }
