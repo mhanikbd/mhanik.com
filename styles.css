@@ -658,3 +658,5 @@ body:has(.scroll-cue-button:not([hidden])) .welcome-guide{bottom:76px}
 @media(max-width:480px){.timeline-education{gap:10px;padding:11px}.education-mark{flex-basis:34px;width:34px;height:34px}.education-mark svg{width:28px;height:28px}}
 .education-mark img{display:block;width:34px;height:34px;object-fit:contain}
 @media(max-width:480px){.education-mark img{width:28px;height:28px}}
+
+.education-mark{overflow:hidden;border-radius:50%}.education-mark img{border-radius:50%;object-fit:cover;display:block}
