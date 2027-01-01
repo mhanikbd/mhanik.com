@@ -1,0 +1,56 @@
+.nav-collapse-toggle { display: none; }
+@media (min-width: 901px) {
+  .site-header {
+    transition: width .38s cubic-bezier(.22, 1, .36, 1), height .38s cubic-bezier(.22, 1, .36, 1), padding .38s ease;
+  }
+  .site-header > :not(.nav-collapse-toggle) {
+    transition: opacity .18s ease .14s, visibility .18s;
+  }
+  .nav-collapse-toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    width: 100%;
+    height: 32px;
+    margin-top: 7px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .nav-collapse-toggle:hover, .nav-collapse-toggle:focus-visible {
+    color: var(--text);
+    border-color: var(--accent, #00e5ff);
+  }
+  .nav-collapse-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease; }
+  .nav-collapse-toggle[aria-expanded="false"] svg { transform: rotate(180deg); }
+  :root.nav-collapsed .site-header {
+    width: 48px;
+    height: 48px;
+    padding: 4px;
+    align-items: center;
+    border-radius: 14px;
+  }
+  :root.nav-collapsed .site-header > :not(.nav-collapse-toggle) {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .12s ease, visibility .12s;
+  }
+  :root.nav-collapsed .nav-collapse-toggle { width: 38px; height: 38px; flex-basis: 38px; margin: 0; border: 0; }
+  .section-wrap, .site-footer.section-wrap {
+    transition: width .38s cubic-bezier(.22, 1, .36, 1), margin-left .38s cubic-bezier(.22, 1, .36, 1);
+  }
+  :root.nav-collapsed .section-wrap, :root.nav-collapsed .site-footer.section-wrap {
+    width: calc(100% - 226px);
+    margin-left: 76px;
+    margin-right: 150px;
+  }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  .site-header, .site-header > :not(.nav-collapse-toggle), .nav-collapse-toggle svg,
+  .section-wrap, .site-footer.section-wrap { transition: none; }
+}

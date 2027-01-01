@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="assets/photos/mhanik.git.photo.png">
   <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{document.documentElement.dataset.font=localStorage.getItem('mhanik-font-v1')||'jakarta'}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=career-brand-4">
+  <link rel="stylesheet" href="styles.css?v=nav-date-1">
   <!-- New Year greeting: plays for 10 seconds, once per visit, until the end of 10 January 2027 in Dhaka.
        Preview it any time with mhanik.com/?newyear. To remove it, delete this block and new-year.js. -->
   <style>html.ny{overflow:hidden;background:#04050b}html.ny body>:not(.ny-show){visibility:hidden}</style>
@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="work-showcase.css?v=products-3">
   <link rel="stylesheet" href="appearance-switchers.css">
   <link rel="stylesheet" href="lab-status.css?v=compact-2">
+  <link rel="stylesheet" href="nav-collapse.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,7 +54,8 @@
     </div>
     
     
-  </header>
+  <button class="nav-collapse-toggle" id="nav-collapse-toggle" type="button" aria-label="Collapse navigation" aria-expanded="true" aria-controls="primary-nav" title="Collapse navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m12-13-6 6 6 6"/></svg></button>
+</header>
   <aside class="page-progress" aria-label="Page progress">
     <div class="page-progress-line" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
     <a class="page-progress-connect" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
@@ -295,13 +297,14 @@
   <label class="form-field schedule-location" hidden><span>Suggested location <small>optional</small></span><input type="text" name="meetingLocation" placeholder="City or meeting place"></label>
   <p class="schedule-note">Your preferred time will be included in the request for confirmation.</p>
   <button class="button button-primary schedule-submit" type="submit">Send conversation request <span aria-hidden="true">&#8599;</span></button>
-</section><div class="form-submit-row"><button class="button button-primary" type="button" id="schedule-open" aria-expanded="false" aria-controls="schedule-panel">Schedule a Conversation <span aria-hidden="true">↗</span></button><p class="form-privacy">Your request will be sent for review.</p></div><p class="form-status" id="form-status" role="status" aria-live="polite"></p><div class="request-confirmation" id="request-confirmation" hidden tabindex="-1"><span class="confirmation-kicker">REQUEST RECEIVED</span><h4 id="confirmation-title">Thank you for reaching out.</h4><p>I will review your request and follow up about the next steps and your preferred meeting time.</p><p class="confirmation-email" id="confirmation-email"></p></div></form></div>
+</section><div class="form-submit-row"><div class="schedule-launch"><button class="button button-primary" type="button" id="schedule-open" aria-expanded="false" aria-controls="schedule-panel">Schedule a Conversation <span aria-hidden="true">↗</span></button><time class="schedule-today" id="schedule-today">Today</time></div><p class="form-privacy">Your request will be sent for review.</p></div><p class="form-status" id="form-status" role="status" aria-live="polite"></p><div class="request-confirmation" id="request-confirmation" hidden tabindex="-1"><span class="confirmation-kicker">REQUEST RECEIVED</span><h4 id="confirmation-title">Thank you for reaching out.</h4><p>I will review your request and follow up about the next steps and your preferred meeting time.</p><p class="confirmation-email" id="confirmation-email"></p></div></form></div>
 
     </div></section>
   </main>
   <footer class="site-footer section-wrap"><a class="brand" href="#top"><img class="brand-photo" src="assets/photos/mhanik.git.photo.png" alt=""><span>MEHEDI HASAN ANIK</span></a><span class="footer-stream"><span class="footer-stream-accessible">Turning ideas into technology. Transforming technology into impact.</span><span id="footer-stream-text" aria-hidden="true">Turning ideas into technology. Transforming technology into impact.</span></span><a href="https://github.com/mhanikbd" target="_blank" rel="noreferrer">GITHUB ↗</a><span>© <span id="year">2026</span> · DHAKA, BANGLADESH</span><a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
-  <script src="script.js?v=bus-lab-1" defer></script>
+  <script src="script.js?v=nav-date-1" defer></script>
   <script src="competencies.js" defer></script>
   <script src="section-lighting.js?v=products-1" defer></script>
+  <script src="nav-collapse.js" defer></script>
 </body>
 </html>
