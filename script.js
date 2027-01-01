@@ -386,6 +386,8 @@
 {kicker:'PRODUCT CONCEPT',title:'AI Meeting Intelligence',copy:'Turn meeting transcripts into reviewed summaries, decisions and action items for delivery teams.',a:'Meeting transcript',b:'AI summary',c:'Action review',url:null},
 {kicker:'PRODUCT CONCEPT',title:'AI Content Studio',copy:'Explore AI-assisted captions and content drafts for short videos and digital brand campaigns.',a:'Media input',b:'Draft content',c:'Editor review',url:null},
 {kicker:'PRODUCT CONCEPT',title:'AI Knowledge Assistant',copy:'Help teams find answers across internal documents with source references and human review.',a:'Knowledge sources',b:'Question & answer',c:'Source review',url:null}
+,
+{kicker:'SAAS PROTOTYPE',title:'Bus Ticketing System',copy:'A multi-role SaaS concept connecting travelers, bus companies, partners and counter operators for ticket booking and operations.',a:'Traveler booking',b:'Company & partner operations',c:'Counter management',url:null}
 ];
   const benchTabs=[...document.querySelectorAll('[data-bench]')];
   benchTabs.forEach((button,index)=>button.tabIndex=index===0?0:-1);
