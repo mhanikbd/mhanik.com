@@ -612,6 +612,10 @@ html::-webkit-scrollbar{display:none}
 @media(max-width:480px){.meeting-cards,.schedule-times{gap:6px}.meeting-card{padding:9px;gap:6px}.meeting-card-icon{width:25px;height:25px}.meeting-card small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.meeting-card{transition:none}}
 
+.form-status[data-state="success"]{color:var(--teal)}
+.form-status[data-state="error"]{color:light-dark(#a52230,#ff9aa5)}
+.schedule-submit:disabled{opacity:.65;cursor:wait;transform:none}
+
 body:has(.scroll-cue-button:not([hidden])) .welcome-guide{bottom:76px}
 .scroll-cue-button{white-space:nowrap;max-width:calc(100% - 24px);padding:9px 15px;gap:8px;border-color:rgba(var(--accent-rgb),.34)}
 @media(max-width:480px){body:has(.scroll-cue-button:not([hidden])) .welcome-guide{bottom:68px}.scroll-cue-button{font-size:12px;padding:8px 12px}}

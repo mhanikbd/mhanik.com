@@ -405,35 +405,36 @@
     scheduleLocation.querySelector('input').disabled=scheduleLocation.hidden;
   }));
   scheduleLocation.querySelector('input').disabled=true;
-  consultationForm.addEventListener('submit',event=>{
+  let requestPending=false;
+  consultationForm.addEventListener('submit',async event=>{
     event.preventDefault();
     if(schedulePanel.hidden){openSchedule();return;}
-    if(!consultationForm.reportValidity())return;
+    if(requestPending||!consultationForm.reportValidity())return;
     const data=new FormData(consultationForm);
-    const interests=data.getAll('interest');
-    const recipient=consultationForm.dataset.responseEmail||'';
-    const whatsappBase=consultationForm.dataset.whatsappUrl||'';
-    const subject=encodeURIComponent('Consultation request from '+String(data.get('name')).trim());
-    const message=[
-      'Consultation request',
-      'Name: '+String(data.get('name')).trim(),
-      'Email: '+String(data.get('email')).trim(),
-      'WhatsApp: '+(String(data.get('whatsapp')||'').trim()||'Not provided'),
-      'Company: '+(String(data.get('company')||'').trim()||'Not provided'),
-      'Consultation areas: '+(interests.join(', ')||'Not selected'),
-      'Meeting type: '+String(data.get('meetingType')||''),
-      'Preferred date: '+String(data.get('meetingDate')||''),
-      'Preferred time: '+String(data.get('meetingTime')||'')+' ('+scheduleZone+')',
-      'Suggested location: '+(String(data.get('meetingLocation')||'').trim()||'Not provided'),
-      '',String(data.get('message')||'').trim()
-    ].join('\n');
-    const body=encodeURIComponent(message);
-    if(whatsappBase)window.open(whatsappBase+(whatsappBase.includes('?')?'&':'?')+'text='+body,'_blank','noopener,noreferrer');
-    if(recipient){
-      formStatus.textContent='WhatsApp is opening and an email draft is ready. Review each message and press Send to deliver it.';
-      window.location.href='mailto:'+encodeURIComponent(recipient)+'?subject='+subject+'&body='+body;
-    }else{
-      formStatus.textContent='WhatsApp is opening with your request. An email address is not configured yet.';
+    data.append('_subject','Conversation request from '+String(data.get('name')||'').trim());
+    const submitButton=schedulePanel.querySelector('.schedule-submit');
+    requestPending=true;
+    submitButton.disabled=true;
+    formStatus.dataset.state='pending';
+    formStatus.textContent='Sending your request…';
+    try{
+      const response=await fetch(consultationForm.action,{
+        method:'POST',body:data,headers:{Accept:'application/json'}
+      });
+      if(!response.ok)throw new Error('Submission failed');
+      consultationForm.reset();
+      scheduleLocation.hidden=true;
+      scheduleLocation.querySelector('input').disabled=true;
+      schedulePanel.hidden=true;
+      scheduleOpen.setAttribute('aria-expanded','false');
+      formStatus.dataset.state='success';
+      formStatus.textContent='Thank you. Your conversation request has been sent.';
+    }catch(error){
+      formStatus.dataset.state='error';
+      formStatus.textContent='Your request could not be sent. Please try again or use the contact links above.';
+    }finally{
+      requestPending=false;
+      submitButton.disabled=false;
     }
   });
 
