@@ -113,3 +113,9 @@
     animation: section-light-drift 12s ease-in-out infinite alternate;
   }
 }
+#about .about-intro { display: flex; flex-direction: column; align-items: stretch; }
+#about .about-intro p { margin: 0 0 16px; }
+#about .about-intro .large-copy { font-size: clamp(17px, 1.45vw, 21px); line-height: 1.55; }
+#about .about-author { display: grid; gap: 3px; margin-top: auto; padding-top: 17px; border-top: 1px solid color-mix(in srgb, var(--section-light) 28%, var(--line)); }
+#about .about-author-label { color: var(--accent, #00e5ff); font: 600 10px/1.4 ui-monospace, monospace; letter-spacing: .12em; }
+#about .about-author strong { font-size: 17px; color: var(--text); }
