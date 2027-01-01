@@ -633,3 +633,12 @@ body:has(.scroll-cue-button:not([hidden])) .welcome-guide{bottom:76px}
 .workbench-tabs{overflow:visible}
 #bench-link[hidden]{display:none}
 @media(max-width:650px){.workbench-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.workbench-tabs button{flex:none}.lab-area-links{gap:6px}}
+
+/* Consultation confirmation */
+.request-confirmation[hidden]{display:none!important}
+.request-confirmation{margin-top:1rem;padding:1.25rem;border:1px solid var(--accent,#00e5ff);border-radius:12px;background:rgba(99,102,241,.09);color:var(--text,#f8fafc)}
+.request-confirmation:focus-visible{outline:2px solid var(--accent,#00e5ff);outline-offset:3px}
+.confirmation-kicker{font:600 .72rem ui-monospace,monospace;letter-spacing:.12em;color:var(--accent,#00e5ff)}
+.request-confirmation h4{margin:.5rem 0;font-size:1.4rem}
+.request-confirmation p{margin:.4rem 0;line-height:1.5}
+.confirmation-email{font-size:.9rem;overflow-wrap:anywhere}

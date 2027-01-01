@@ -410,7 +410,11 @@
     event.preventDefault();
     if(schedulePanel.hidden){openSchedule();return;}
     if(requestPending||!consultationForm.reportValidity())return;
+    const confirmation=document.getElementById('request-confirmation');
+    confirmation.hidden=true;
     const data=new FormData(consultationForm);
+    const visitorName=String(data.get('name')||'').trim();
+    const visitorEmail=String(data.get('email')||'').trim();
     data.append('_subject','Conversation request from '+String(data.get('name')||'').trim());
     const submitButton=schedulePanel.querySelector('.schedule-submit');
     requestPending=true;
@@ -428,7 +432,11 @@
       schedulePanel.hidden=true;
       scheduleOpen.setAttribute('aria-expanded','false');
       formStatus.dataset.state='success';
-      formStatus.textContent='Thank you. Your conversation request has been sent.';
+      formStatus.textContent='Request sent successfully.';
+      document.getElementById('confirmation-title').textContent=visitorName?'Thank you, '+visitorName+'.':'Thank you for reaching out.';
+      document.getElementById('confirmation-email').textContent='Contact email: '+visitorEmail;
+      confirmation.hidden=false;
+      confirmation.focus();
     }catch(error){
       formStatus.dataset.state='error';
       formStatus.textContent='Your request could not be sent. Please try again or use the contact links above.';
