@@ -2,7 +2,8 @@
 @property --sun { syntax: "<number>"; inherits: true; initial-value: .875; }
 .horizon-footer {
   --sun: .875;
-  --arc: 46px;
+  --arc: clamp(42px, 3.7vw, 84px);
+  --pad: clamp(24px, 3vw, 56px);
   --tilt: 21deg;
   --warm: #ffb454;
   --link: var(--ink, var(--teal, #00e5ff));
@@ -11,6 +12,9 @@
   color: var(--text);
   transition: --sun .8s cubic-bezier(.3, .7, .2, 1);
 }
+/* Full width: the horizon runs from one edge of the screen to the other. */
+:root .horizon-footer > .section-wrap.section-wrap { width: auto; max-width: none; margin: 0; padding: 0 var(--pad); }
+.horizon-line { margin-inline: calc(var(--pad) * -1); }
 .horizon-footer.is-rising { transition-duration: 2s; }
 .horizon-footer.is-below { --sun: 0; transition: none; }
 .horizon-footer:has(.horizon-stage:nth-child(1):is(:hover, :focus-within)) { --sun: .125; }
@@ -45,7 +49,7 @@
   background: var(--warm); box-shadow: 0 0 0 5px color-mix(in srgb, var(--warm) 22%, transparent), 0 0 26px var(--warm);
 }
 
-.horizon-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.horizon-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 calc(var(--pad) * -1); padding: 0; list-style: none; }
 .horizon-stage {
   --drop: .5625;
   position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -83,8 +87,8 @@
   .horizon-stage p, .horizon-stage a { font-size: 13px; }
 }
 @media (max-width: 700px) {
-  .horizon-footer { --arc: 26px; --tilt: 33deg; padding-bottom: 8px; }
-  .horizon-stages { grid-template-columns: 1fr; gap: 14px; padding-top: 18px; }
+  .horizon-footer { --arc: 26px; --pad: 16px; --tilt: 33deg; padding-bottom: 18px; }
+  .horizon-stages { grid-template-columns: 1fr; margin: 0; gap: 14px; padding-top: 18px; }
   .horizon-stage { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: baseline; text-align: left; margin: 0; padding: 0; }
   .horizon-stage::before { display: none; }
   .horizon-stage h3 { margin: 0; }
@@ -94,5 +98,13 @@
   .horizon-base { gap: 8px 20px; }
   .horizon-me, .horizon-time { flex: 1 0 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .horizon-footer { transition: none; } }
+body { padding-bottom: 0; } /* was room for a floating bar that no longer sits there */
+/* Nothing floats over the footer: the progress line, its button and the side menu step aside. */
+.page-progress { transition: opacity .25s, visibility .25s; }
+.page-progress-connect { transition: color .2s, opacity .25s, visibility .25s; }
+:root.at-footer .page-progress, :root.at-contact .page-progress-connect { opacity: 0; visibility: hidden; }
+@media (min-width: 901px) {
+  :root.menu-over-footer .site-header:not(:hover, :focus-within) { opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+}
+@media (prefers-reduced-motion: reduce) { .horizon-footer, .page-progress, :root.menu-over-footer .site-header { transition: none !important; } }
 @media (forced-colors: active) { .horizon-sun::after, .horizon-stage::before { background: CanvasText; } }

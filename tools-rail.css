@@ -1,0 +1,45 @@
+/* Tools rail: logos sit on one powered line that runs right to left. */
+.tools-rail { --node: 36px; --over: 16px; display: flex; align-items: center; gap: 20px; margin-top: 30px; }
+.tools-label { flex: none; color: var(--muted); font: 12px var(--mono); letter-spacing: .06em; }
+.tools-view { position: relative; flex: 1; min-width: 0; height: 54px; }
+/* The line the tools are wired to. */
+.tools-view::before {
+  content: ""; position: absolute; inset: 45px 0 auto; height: 2px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, #00e5ff 42%, var(--line)) 48px calc(100% - 48px), transparent);
+}
+/* Taller than the row so the glow is not cut off. */
+.tools-track {
+  position: absolute; inset: calc(var(--over) * -1) 0; display: flex; margin: 0; padding: calc(var(--over) + 2px) 0 0; list-style: none;
+  overflow-x: auto; scrollbar-width: none; color: var(--body); font: 500 14px/var(--node) var(--text-font, var(--head, inherit)); white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 40px calc(100% - 40px), transparent);
+}
+.tools-track:focus-visible { outline: 2px solid var(--ink, var(--teal)); outline-offset: -12px; }
+.tools-group, .tools-group ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+.tools-group > b { display: block; flex: none; padding: 0 18px 0 14px; color: var(--ink, var(--teal)); font-weight: 600; }
+.tool { display: flex; flex: none; gap: 9px; margin: 0; padding: 0 26px 0 0; transition: color .25s; }
+.tools-rail.is-live .tools-track { display: block; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.tools-rail.is-live :is(.tools-group > b, .tool) { position: absolute; top: calc(var(--over) + 2px); left: 0; will-change: transform; }
+.tool-node {
+  position: relative; display: grid; place-items: center; flex: none; box-sizing: border-box; width: var(--node); height: var(--node);
+  border: 1px solid var(--line); border-radius: 50%; background: var(--panel-2); transition: border-color .25s, box-shadow .25s;
+}
+.tool-node::after { content: ""; position: absolute; top: 100%; left: 50%; width: 2px; height: 8px; margin-left: -1px; background: color-mix(in srgb, #00e5ff 42%, var(--line)); transition: background .25s; }
+.tool-node img { display: block; width: 20px; height: 20px; object-fit: contain; }
+:root:not([data-theme="light"]) .tool-node img.is-mono { filter: invert(1); }
+.tool.is-lit { color: var(--text); }
+.tool.is-lit .tool-node { border-color: #00e5ff; box-shadow: 0 0 0 3px #00e5ff26, 0 0 16px #00e5ff73; }
+.tool.is-lit .tool-node::after { background: #00e5ff; }
+.tools-canvas { position: absolute; inset: calc(var(--over) * -1) 0; width: 100%; height: calc(100% + var(--over) * 2); pointer-events: none; }
+.tools-pause { display: grid; place-items: center; flex: none; width: 30px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.tools-pause[hidden] { display: none; }
+.tools-pause:hover { color: var(--text); border-color: var(--ink, var(--teal)); }
+.tools-pause:focus-visible { outline: 2px solid var(--ink, var(--teal)); outline-offset: 3px; }
+.tools-pause svg { width: 12px; height: 12px; fill: currentColor; }
+.tools-pause .play, .tools-pause[data-stopped] .pause { display: none; }
+.tools-pause[data-stopped] .play { display: block; }
+@media (max-width: 650px) {
+  .tools-rail { flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; }
+  .tools-view { order: 1; flex: 0 0 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .tool, .tool-node, .tool-node::after { transition: none; } .tools-canvas { display: none; } }
