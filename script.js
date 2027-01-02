@@ -213,6 +213,7 @@
     scrollFrame=0;
     const scrollRange=document.documentElement.scrollHeight-window.innerHeight;
     const progress=scrollRange>0?Math.min(1,Math.max(0,window.scrollY/scrollRange)):0;
+    compactHeader.style.setProperty('--header-progress',(progress*100)+'%');
     if(scrollAvatar&&progress!==lastAvatarProgress){
       scrollAvatar.style.setProperty('--avatar-progress',(progress*360)+'deg');
       if(lastAvatarProgress>=0){
