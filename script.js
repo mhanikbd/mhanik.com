@@ -437,7 +437,20 @@
   const today=new Date();
   scheduleDate.min=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
   document.getElementById('schedule-zone').textContent='Time zone · '+scheduleZone.replace(/_/g,' ');
+  document.getElementById('meeting-time-zone').value=scheduleZone;
+  const confirmation=document.getElementById('request-confirmation');
+  let requestPending=false;
+  function clearPreviousResponse(){
+    if(requestPending)return;
+    confirmation.hidden=true;
+    if(formStatus.dataset.state==='success'||formStatus.dataset.state==='error'){
+      formStatus.textContent='';
+      delete formStatus.dataset.state;
+    }
+  }
+  consultationForm.addEventListener('input',clearPreviousResponse);
   function openSchedule(){
+    clearPreviousResponse();
     schedulePanel.hidden=false;
     scheduleOpen.setAttribute('aria-expanded','true');
     document.getElementById('schedule-title').focus();
@@ -453,12 +466,10 @@
     scheduleLocation.querySelector('input').disabled=scheduleLocation.hidden;
   }));
   scheduleLocation.querySelector('input').disabled=true;
-  let requestPending=false;
   consultationForm.addEventListener('submit',async event=>{
     event.preventDefault();
     if(schedulePanel.hidden){openSchedule();return;}
     if(requestPending||!consultationForm.reportValidity())return;
-    const confirmation=document.getElementById('request-confirmation');
     confirmation.hidden=true;
     const data=new FormData(consultationForm);
     const visitorName=String(data.get('name')||'').trim();

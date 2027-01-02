@@ -798,3 +798,16 @@ body:has(.scroll-cue-button:not([hidden])) .welcome-guide{bottom:76px}
 .hero-heading-control[hidden] { display: none; }
 .hero-heading-control:hover, .hero-heading-control:focus-visible { color: var(--ink, var(--accent)); }
 .hero-heading-control:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Conversation time preferences */
+.schedule-date-field { max-width: 360px; }
+.time-slot-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.time-slot-card { min-height: 64px; }
+.time-slot-card b { font-size: clamp(12px, 1vw, 14px); }
+.time-slot-card small { margin-top: 3px; }
+@media (max-width: 1100px) { .time-slot-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 380px) {
+  .time-slot-card { padding: 9px; gap: 4px; }
+  .time-slot-card i { width: 8px; height: 8px; }
+}
+/* Quiet, translucent specialty labels */
+.hero-positioning span{background:rgba(var(--accent-rgb),.025);border-color:rgba(var(--accent-rgb),.14);color:color-mix(in srgb,var(--ink) 78%,var(--text));}

@@ -27,36 +27,35 @@
 @media (forced-colors: active) {
   .reveal-word-inner { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
 }
-/* Curtain-call lettering for the rotating hero */
+/* Transcript entrance and curtain exit for the rotating hero */
 .curtain-hero { --curtain-ink: var(--text); --curtain-accent: #4ff8ff; }
-.curtain-word { display: inline-block; white-space: nowrap; }
-.curtain-mask {
-  display: inline-block; overflow: hidden; vertical-align: baseline;
-  padding-block: .08em; margin-block: -.08em;
-}
-.curtain-glyph {
-  display: inline-block; color: var(--curtain-ink);
-  background: linear-gradient(180deg, var(--curtain-ink) 38%, color-mix(in srgb, var(--curtain-accent) 72%, var(--curtain-ink)) 100%);
+.curtain-word { white-space: nowrap; }
+.hero-line-ink {
+  display: inline-block;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--text) 38%, color-mix(in srgb, #4ff8ff 72%, var(--text)) 100%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: hero-curtain-rise 3.6s cubic-bezier(.76, 0, .24, 1) both;
-  animation-delay: calc(var(--i) * .012s);
 }
-@keyframes hero-curtain-rise {
-  0%, 6% { transform: translateY(115%) rotate(3deg); opacity: 0; filter: blur(3px); }
-  12% { opacity: 1; filter: blur(0); }
-  26%, 72% { transform: translateY(0) rotate(0); opacity: 1; filter: blur(0); }
-  84%, 100% { transform: translateY(-115%) rotate(-3deg); opacity: 0; filter: blur(3px); }
+.curtain-hero .hero-line-ink {
+  animation: hero-transcript-wipe var(--line-duration) steps(var(--line-steps), end) var(--line-delay) both;
+}
+@keyframes hero-transcript-wipe {
+  from { clip-path: inset(-.2em calc(100% + .08em) -.2em -.08em); }
+  to { clip-path: inset(-.2em -.08em -.2em -.08em); }
+}
+@keyframes hero-curtain-out {
+  from { transform: translateY(0) rotate(0); opacity: 1; filter: blur(0); }
+  to { transform: translateY(-115%) rotate(-3deg); opacity: 0; filter: blur(3px); }
+}
+.curtain-hero.is-curtain-paused .hero-line-ink, .hero-measure .hero-line-ink {
+  animation: none !important; transform: none; opacity: 1; clip-path: none; filter: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .curtain-glyph { animation: none; transform: none; opacity: 1; filter: none; }
+  .hero-line-ink { animation: none !important; clip-path: none; transform: none; opacity: 1; }
 }
 @media (forced-colors: active) {
-  .curtain-glyph { background: none; -webkit-text-fill-color: CanvasText; }
-}
-
-.curtain-hero.is-curtain-paused .curtain-glyph {
-  animation: none; transform: none; opacity: 1; filter: none;
+  .hero-line-ink { background: none; -webkit-text-fill-color: CanvasText; }
 }
 /* Keep each hero phrase on its authored two lines. */
 .hero h1.hero-two-line { width: 100%; max-width: 100%; }
@@ -67,22 +66,69 @@
   background: linear-gradient(transparent 65%, color-mix(in srgb, var(--accent) 38%, transparent) 65%);
   border-radius: .04em;
 }
-.hero-word-highlight .curtain-glyph {
-  --curtain-ink: var(--ink, var(--accent));
+.hero-word-highlight {
+  color: var(--ink, var(--accent)); -webkit-text-fill-color: var(--ink, var(--accent));
 }
 @media (forced-colors: active) {
   .hero-word-highlight { background: none; text-decoration: underline; }
 }
 /* Share the section-heading type system with the hero and its moving letters. */
-.hero h1[data-hero-heading], .hero h1[data-hero-heading] .curtain-glyph {
+.hero h1[data-hero-heading] {
   font-family: var(--display, system-ui, sans-serif);
   font-weight: var(--display-weight, 800);
 }
 .hero h1[data-hero-heading] { letter-spacing: var(--display-track); }
-.hero h1[data-hero-heading] .curtain-glyph { letter-spacing: inherit; }
+
 /* Reserve the same two-line space throughout a rotation. */
 .hero h1.hero-two-line .hero-heading-line {
   display: block; height: 1.04em; line-height: 1.04; white-space: nowrap;
 }
-.hero-measure .curtain-glyph { animation: none !important; transform: none !important; opacity: 1 !important; }
+
 .hero h1.hero-two-line { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
+/* The welcome introduction wraps naturally at the full display size. */
+.hero h1.hero-two-line.hero-intro-heading .hero-heading-line { height: auto; white-space: normal; }
+.hero-intro-heading .hero-line-ink { display: inline; }
+.hero-intro-heading.curtain-hero .hero-line-ink { animation: none; }
+.hero-intro-heading.curtain-hero .hero-heading-line { animation: horizon-intro-in .6s ease both; }
+@keyframes horizon-intro-in { from { opacity: 0; transform: translateY(.2em); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-intro-heading.curtain-hero .hero-heading-line { animation: none; } }
+
+.hero-welcome .welcome-name { display: inline-block; }
+@keyframes horizon-welcome-in { 0% { opacity: .65; transform: translateY(.2em); } 55%, 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { .hero-welcome { animation: horizon-welcome-in 2s ease-in-out infinite; } }
+
+
+/* Keep the specialties together on larger screens. */
+.hero-positioning span {
+  background: rgba(var(--accent-rgb), .055);
+  border-color: rgba(var(--accent-rgb), .22);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), .07);
+}
+@media (min-width: 901px) {
+  .hero-positioning {
+    flex-wrap: nowrap;
+    gap: clamp(3px, .35vw, 7px);
+  }
+  .hero-positioning span {
+    flex: 0 1 auto;
+    white-space: nowrap;
+    font-size: clamp(8px, .76vw, 12px);
+    padding: 3px clamp(3px, .35vw, 7px);
+    letter-spacing: .015em;
+  }
+  .hero-positioning i { font-size: clamp(9px, .8vw, 13px); }
+}
+
+/* Keep the outgoing title visible while the next title is revealed. */
+.hero-main { position: relative; }
+.hero-heading-ghost { z-index: 1; animation: hero-heading-crossfade .7s ease-out both; }
+.hero-heading-ghost .hero-line-ink { animation: none !important; clip-path: none; }
+@keyframes hero-heading-crossfade {
+  0%, 12% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-heading-ghost { display: none; }
+}
+
+.hero h1.hero-heading-ghost { font-family: var(--display, system-ui, sans-serif); font-weight: var(--display-weight, 800); letter-spacing: var(--display-track); }

@@ -4,6 +4,7 @@
   if (!heading || !control) return;
   const lines = [...heading.querySelectorAll('.hero-heading-line')];
   const phrases = [
+    { lines: ['Great to', 'meet you.'], highlight: ['', 'meet'] },
     { lines: ['Business vision.', 'Engineering impact.'], highlight: ['', 'impact'] },
     { lines: ['From discovery to delivery.', 'Built around real needs.'], highlight: ['delivery', ''] },
     { lines: ['Human insight.', 'Intelligent technology.'], highlight: ['', 'technology'] },
@@ -13,8 +14,10 @@
   window.setHeroHeadingPhrases?.(phrases);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0, timer = 0, inView = true, paused = motion.matches;
-  function stop() { clearInterval(timer); timer = 0; }
+  function stop() { clearTimeout(timer); timer = 0; }
+  function tick() { advance(); sync(); }
   function advance() {
+    window.snapshotHeroHeading?.(heading);
     index = (index + 1) % phrases.length;
     lines.forEach((line, i) => {
       line.textContent = phrases[index].lines[i];
@@ -30,7 +33,7 @@
     control.setAttribute('aria-pressed', String(paused));
     control.setAttribute('aria-label', paused ? 'Resume heading rotation' : 'Pause heading rotation');
     control.textContent = paused ? '▶ Resume headings' : 'Ⅱ Pause headings';
-    if (!paused && inView && !document.hidden) timer = setInterval(advance, 4000);
+    if (!paused && inView && !document.hidden) timer = setTimeout(tick, 4000);
   }
   control.addEventListener('click', () => { paused = !paused; sync(); });
   motion.addEventListener('change', event => { paused = event.matches; sync(); });

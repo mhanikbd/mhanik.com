@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="assets/photos/mhanik.git.photo.png">
   <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{document.documentElement.dataset.font=localStorage.getItem('mhanik-font-v1')||'jakarta'}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=hero-headings-1">
+  <link rel="stylesheet" href="styles.css?v=time-slots-1">
   <!-- New Year greeting: plays for 10 seconds, once per visit, until the end of 10 January 2027 in Dhaka.
        Preview it any time with mhanik.com/?newyear. To remove it, delete this block and new-year.js. -->
   <style>html.ny{overflow:hidden;background:#04050b}html.ny body>:not(.ny-show){visibility:hidden}</style>
@@ -44,12 +44,14 @@
   <link rel="stylesheet" href="sticky-slider.css?v=sentence-3">
 <link rel="stylesheet" href="hero-video.css?v=3">
 <script src="hero-video.js?v=6" defer></script>
-<link rel="stylesheet" href="heading-reveal.css?v=stable-hero-2">
+<link rel="stylesheet" href="heading-reveal.css?v=horizon-6">
 <script src="heading-reveal.js?v=2" defer></script>
-<script src="curtain-hero.js?v=6" defer></script>
-<script src="hero-headings.js?v=8" defer></script>
+<script src="curtain-hero.js?v=11" defer></script>
+<script src="hero-headings.js?v=11" defer></script>
 <link rel="stylesheet" href="mobile-header.css?v=1">
 <script src="mobile-header.js?v=1" defer></script>
+<link rel="stylesheet" href="interface-sounds.css?v=1">
+<script src="interface-sounds.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,7 +62,10 @@
     <div class="header-tools">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" data-tooltip="Nocturne Tech"><span class="theme-icon" aria-hidden="true"></span></button>
       <button class="theme-toggle font-toggle" id="font-toggle" type="button" aria-label="Switch font" data-tooltip="Plus Jakarta Sans"><span class="font-icon" aria-hidden="true">Aa</span></button>
-    </div>
+    <button class="theme-toggle interface-sound-toggle" id="interface-sound-toggle" type="button" aria-label="Interface sounds" aria-pressed="true" data-tooltip="Interface sounds on">
+        <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12-1v8m3-11v14"/></svg>
+        <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 9v6h4l5 4V5L8 9H4zm12 1 5 5m0-5-5 5"/></svg>
+      </button></div>
     
     
   <button class="nav-collapse-toggle" id="nav-collapse-toggle" type="button" aria-label="Collapse navigation" aria-expanded="true" aria-controls="primary-nav" title="Collapse navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m12-13-6 6 6 6"/></svg></button>
@@ -98,7 +103,7 @@
 </button><a class="scroll-header-cta" href="#contact" tabindex="-1">Let’s connect <span aria-hidden="true">↗</span></a></div></div></div>
 
   <main id="main">
-    <section class="hero section-wrap" id="top"><div class="hero-copy"><div class="hero-intro-top"><div class="hero-intro-row"><p class="hero-welcome"><span class="welcome-salutation">Hi, I’m</span> <b class="welcome-name"><span>Mehedi Hasan Anik</span></b></p></div><div class="hero-positioning" aria-label="Forward Deployed Engineering, AI-driven technology, and product leadership"><span>FORWARD DEPLOYED ENGINEERING</span><i aria-hidden="true">|</i><span>AI-DRIVEN TECHNOLOGY</span><i aria-hidden="true">|</i><span>PRODUCT LEADERSHIP</span></div></div><div class="hero-main"><h1 data-hero-heading aria-label="Business vision. Engineering impact."><span class="hero-heading-line" aria-hidden="true" data-highlight="">Business vision.</span><span class="hero-heading-line" aria-hidden="true" data-highlight="impact">Engineering impact.</span></h1><button class="hero-heading-control" type="button" data-heading-control hidden>Ⅱ Pause headings</button><p class="hero-lede">From business need to live product. I&nbsp;understand the workflow and shape a solution.</p><div class="hero-actions"><a class="button button-primary" href="#work">See my work <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a></div></div><div class="hero-meta"><span><small>Now</small>Project Manager, naztech Inc</span><span><small>Field</small>Banking &amp; FinTech</span><span><small>Since</small>2018</span></div></div><div class="hero-proof hero-identity"><div class="hero-proof-head"><span class="hero-proof-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>DHAKA, BANGLADESH</span><span class="proof-status"><i></i> FDE TRANSITION · <time data-current-year datetime="2026">2026</time></span></div><figure class="hero-portrait has-video" id="professional-portrait">
+    <section class="hero section-wrap" id="top"><div class="hero-copy"><div class="hero-intro-top"><div class="hero-intro-row"><p class="hero-welcome"><span class="welcome-salutation">Hi, Welcome to</span> <b class="welcome-name"><span>Mehedi’s Horizon.</span></b></p></div><div class="hero-positioning" aria-label="Forward Deployed Engineering, AI-driven technology, and product leadership"><span>FORWARD DEPLOYED ENGINEERING</span><i aria-hidden="true">|</i><span>AI-DRIVEN TECHNOLOGY</span><i aria-hidden="true">|</i><span>PRODUCT LEADERSHIP</span></div></div><div class="hero-main"><h1 data-hero-heading aria-label="Great to meet you."><span class="hero-heading-line" aria-hidden="true" data-highlight="">Great to</span><span class="hero-heading-line" aria-hidden="true" data-highlight="meet">meet you.</span></h1><button class="hero-heading-control" type="button" data-heading-control hidden>Ⅱ Pause headings</button><p class="hero-lede">From business need to live product. I&nbsp;understand the workflow and shape a solution.</p><div class="hero-actions"><a class="button button-primary" href="#work">See my work <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a></div></div><div class="hero-meta"><span><small>Now</small>Project Manager, naztech Inc</span><span><small>Field</small>Banking &amp; FinTech</span><span><small>Since</small>2018</span></div></div><div class="hero-proof hero-identity"><div class="hero-proof-head"><span class="hero-proof-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>DHAKA, BANGLADESH</span><span class="proof-status"><i></i> FDE TRANSITION · <time data-current-year datetime="2026">2026</time></span></div><figure class="hero-portrait has-video" id="professional-portrait">
   <video class="hero-video" id="hero-video" playsinline preload="metadata" controls poster="assets/photos/mehedi-hasan-anik-professional.jpg" aria-label="Message for business leaders about the future of banking">
     <source src="assets/videos/banking-leaders-message.mp4" type="video/mp4">
     Your browser does not support video playback.
@@ -333,11 +338,20 @@
       <label class="meeting-card"><input type="radio" name="meetingType" value="In person" required><span class="meeting-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>In person</b><small>Meet face to face</small></span><i aria-hidden="true"></i></label>
     </div>
   </fieldset>
-  <div class="schedule-times">
-    <label class="form-field"><span>Preferred date</span><input type="date" name="meetingDate" required></label>
-    <label class="form-field"><span>Convenient time</span><input type="time" name="meetingTime" required></label>
+    <div class="schedule-times">
+    <label class="form-field schedule-date-field"><span>Preferred date</span><input type="date" name="meetingDate" required></label>
   </div>
   <p class="schedule-zone" id="schedule-zone"></p>
+  <input type="hidden" name="meetingTimeZone" id="meeting-time-zone">
+  <fieldset class="meeting-field time-slot-field">
+    <legend>Convenient time</legend>
+    <div class="time-slot-cards">
+      <label class="meeting-card time-slot-card"><input type="radio" name="meetingTime" value="10:00 AM – 1:00 PM" required><span><b>10:00 AM – 1:00 PM</b><small>Late morning</small></span><i aria-hidden="true"></i></label>
+      <label class="meeting-card time-slot-card"><input type="radio" name="meetingTime" value="1:00 PM – 4:00 PM" required><span><b>1:00 PM – 4:00 PM</b><small>Early afternoon</small></span><i aria-hidden="true"></i></label>
+      <label class="meeting-card time-slot-card"><input type="radio" name="meetingTime" value="4:00 PM – 7:00 PM" required><span><b>4:00 PM – 7:00 PM</b><small>Late afternoon</small></span><i aria-hidden="true"></i></label>
+      <label class="meeting-card time-slot-card"><input type="radio" name="meetingTime" value="7:00 PM – 10:00 PM" required><span><b>7:00 PM – 10:00 PM</b><small>Evening</small></span><i aria-hidden="true"></i></label>
+    </div>
+  </fieldset>
   <label class="form-field schedule-location" hidden><span>Suggested location <small>optional</small></span><input type="text" name="meetingLocation" placeholder="City or meeting place"></label>
   <p class="schedule-note">Your preferred time will be included in the request for confirmation.</p>
   <button class="button button-primary schedule-submit" type="submit">Send conversation request <span aria-hidden="true">&#8599;</span></button>
@@ -346,7 +360,7 @@
     </div></section>
   </main>
   <footer class="site-footer section-wrap"><a class="brand" href="#top"><img class="brand-photo" src="assets/photos/mhanik.git.photo.png" alt=""><span>MEHEDI HASAN ANIK</span></a><span class="footer-stream"><span class="footer-stream-accessible">Turning ideas into technology. Transforming technology into impact.</span><span id="footer-stream-text" aria-hidden="true">Turning ideas into technology. Transforming technology into impact.</span></span><a href="https://github.com/mhanikbd" target="_blank" rel="noreferrer">GITHUB ↗</a><span>© <span id="year">2026</span> · DHAKA, BANGLADESH</span><a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
-  <script src="script.js?v=mobile-header-1" defer></script>
+  <script src="script.js?v=clear-response-1" defer></script>
   <script src="competencies.js?v=hover-levels-1" defer></script>
   <script src="section-lighting.js?v=products-1" defer></script>
   <script src="nav-collapse.js" defer></script>

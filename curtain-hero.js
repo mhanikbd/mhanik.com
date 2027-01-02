@@ -3,31 +3,22 @@
   let frame = 0, phrases = [], lastWidth = -1, reserve = 0;
   const scales = new Map();
   function renderLine(line, text, highlight, index) {
-    const fragment = document.createDocumentFragment();
+    const ink = document.createElement('span');
+    ink.className = 'hero-line-ink';
     for (const part of text.split(/(\s+)/)) {
       if (!part) continue;
-      if (/^\s+$/.test(part)) { fragment.append(part); continue; }
+      if (/^\s+$/.test(part)) { ink.append(part); continue; }
       const word = document.createElement('span');
       word.className = 'curtain-word';
       if (highlight && part.toLowerCase().replace(/[.,!?]$/, '') === highlight.toLowerCase()) word.classList.add('hero-word-highlight');
-      if (motion.matches) {
-        word.textContent = part;
-      } else {
-        for (const letter of Array.from(part)) {
-          const mask = document.createElement('span');
-          const glyph = document.createElement('span');
-          mask.className = 'curtain-mask';
-          glyph.className = 'curtain-glyph';
-          glyph.style.setProperty('--i', String(index++));
-          glyph.textContent = letter;
-          mask.append(glyph);
-          word.append(mask);
-        }
-      }
-      fragment.append(word);
+      word.textContent = part;
+      ink.append(word);
     }
-    line.replaceChildren(fragment);
-    return index;
+    line.style.setProperty('--line-delay', (index * .009) + 's');
+    line.style.setProperty('--line-duration', Math.min(.55, text.length * .025) + 's');
+    line.style.setProperty('--line-steps', String(Math.max(1, text.length)));
+    line.replaceChildren(ink);
+    return index + text.length + 1;
   }
   function applyFit(heading) {
     if (!heading || !reserve) return;
@@ -83,6 +74,29 @@
     heading.classList.toggle('curtain-hero', !motion.matches);
     applyFit(heading);
   }
+  let outgoing;
+  window.snapshotHeroHeading = heading => {
+    if (motion.matches || !heading) return;
+    outgoing?.remove();
+    const parent = heading.parentElement;
+    const bounds = heading.getBoundingClientRect();
+    const origin = parent.getBoundingClientRect();
+    const ghost = heading.cloneNode(true);
+    ghost.removeAttribute('data-hero-heading');
+    ghost.removeAttribute('aria-label');
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.inert = true;
+    ghost.classList.remove('curtain-hero');
+    ghost.classList.add('hero-heading-ghost');
+    Object.assign(ghost.style, {
+      position: 'absolute', margin: '0', pointerEvents: 'none',
+      left: (bounds.left - origin.left) + 'px', top: (bounds.top - origin.top) + 'px',
+      width: bounds.width + 'px', height: bounds.height + 'px'
+    });
+    parent.append(ghost);
+    outgoing = ghost;
+    setTimeout(() => { ghost.remove(); if (outgoing === ghost) outgoing = null; }, 750);
+  };
   window.curtainHeroHeading = curtainHero;
   window.setHeroHeadingPhrases = list => { phrases = list; queueFit(); };
   const heading = document.querySelector('[data-hero-heading]');
