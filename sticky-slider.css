@@ -1,0 +1,40 @@
+.scroll-header-slides { min-width: 0; overflow: hidden; }
+.scroll-header-slides [hidden] { display: none !important; }
+.scroll-header-profile { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 10px; }
+.scroll-header-profile b { font: 700 14px/1.3 var(--mono); color: var(--text); }
+.scroll-header-profile small, .scroll-header-profile span { font: 600 11px/1.4 var(--mono); color: var(--muted); }
+.scroll-header-profile .profile-role { color: var(--ink, var(--accent)); }
+.scroll-header-ticker { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ticker-label {
+  flex: none; padding: 4px 7px; border: 1px solid rgba(var(--accent-rgb), .35);
+  border-radius: 5px; color: var(--ink, var(--accent));
+  font: 700 10px/1.3 var(--mono); letter-spacing: .06em;
+}
+.ticker-window { position: relative; overflow: hidden; flex: 1; min-width: 0; height: 32px; }
+.ticker-headline {
+  position: absolute; top: 50%; left: 0; white-space: nowrap;
+  color: var(--text); font: 700 15px/1.3 var(--head, system-ui, sans-serif);
+  transform: translateY(-50%);
+}
+.scroll-header-actions { display: flex; align-items: center; gap: 8px; }
+.ticker-pause {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: none; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--muted); cursor: pointer;
+}
+.ticker-pause:hover, .ticker-pause:focus-visible { color: var(--text); border-color: var(--accent); }
+.ticker-pause svg { width: 14px; height: 14px; fill: currentColor; }
+.ticker-pause .play-icon, .ticker-pause[aria-pressed="true"] .pause-icon { display: none; }
+.ticker-pause[aria-pressed="true"] .play-icon { display: block; }
+@media (max-width: 650px) {
+  .scroll-header-actions { gap: 4px; }
+  .ticker-pause { width: 26px; height: 26px; }
+  .ticker-label { font-size: 8px; padding: 3px 4px; }
+  .scroll-header-ticker { gap: 5px; }
+  .ticker-headline { font-size: 13px; }
+  .scroll-header-profile b { font-size: 12px; }
+  .scroll-header-profile small, .scroll-header-profile span { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-window { height: auto; overflow: visible; }
+  .ticker-headline { position: static; white-space: normal; transform: none; }
+}

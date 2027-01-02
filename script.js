@@ -80,6 +80,8 @@
   const progressTrack=progressLine.querySelector('i');
   const navIndicator=nav.querySelector('.nav-active-indicator');
   const scrollCue=document.getElementById('scroll-cue');
+  const scrollAvatar=document.getElementById('scroll-header-avatar');
+  let avatarGlowTimer=0,lastAvatarProgress=-1;
   const welcomeGuide=document.getElementById('welcome-guide');
   const welcomeForm=document.getElementById('welcome-guide-form');
   const welcomeName=document.getElementById('welcome-guide-name');
@@ -211,6 +213,15 @@
     scrollFrame=0;
     const scrollRange=document.documentElement.scrollHeight-window.innerHeight;
     const progress=scrollRange>0?Math.min(1,Math.max(0,window.scrollY/scrollRange)):0;
+    if(scrollAvatar&&progress!==lastAvatarProgress){
+      scrollAvatar.style.setProperty('--avatar-progress',(progress*360)+'deg');
+      if(lastAvatarProgress>=0){
+        scrollAvatar.classList.add('is-glowing');
+        clearTimeout(avatarGlowTimer);
+        avatarGlowTimer=setTimeout(()=>scrollAvatar.classList.remove('is-glowing'),260);
+      }
+      lastAvatarProgress=progress;
+    }
     progressTrack.style.height=(progress*100)+'%';
     progressLine.setAttribute('aria-valuenow',String(Math.round(progress*100)));
     const current=findEntryAtReadingLine();
