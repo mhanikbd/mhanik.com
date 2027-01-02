@@ -1,0 +1,79 @@
+/* Lifecycle as a live circuit: five terminals on one power line, wired to the panel below. */
+#lifecycle .lifecycle-map {
+  --node: 72px; --wire: 54px; --hot: var(--teal, #00e5ff);
+  position: relative; display: block; margin-top: 10px; border: 0; background: none;
+}
+#lifecycle .lifecycle-tabs {
+  position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end;
+  padding: 0; border: 0;
+}
+/* The line: a dim wire, with the powered part reaching the chosen stage. */
+#lifecycle .lifecycle-tabs::before, .circuit-power {
+  content: ""; position: absolute; bottom: calc(var(--node) / 2 - 1px); left: 10%; height: 2px; border-radius: 2px; pointer-events: none;
+}
+#lifecycle .lifecycle-tabs::before { right: 10%; background: color-mix(in srgb, var(--text) 20%, transparent); }
+.circuit-power {
+  width: calc(var(--charge, 0) * 80%);
+  background: linear-gradient(90deg, #6366f1, var(--hot)); box-shadow: 0 0 12px color-mix(in srgb, var(--hot) 65%, transparent);
+  transition: width .26s cubic-bezier(.4, 0, .3, 1);
+}
+#lifecycle .lifecycle-tabs button {
+  position: relative; z-index: 1; display: flex; flex-direction: column-reverse; align-items: center; gap: 12px;
+  padding: 0 4px; border: 0; background: none; color: var(--muted);
+  font: 600 17px/1.25 var(--text-font, var(--head, inherit)); text-align: center;
+}
+#lifecycle .lifecycle-tabs button > span {
+  display: grid; place-items: center; flex: none; box-sizing: border-box; width: var(--node); height: var(--node);
+  border: 2px solid color-mix(in srgb, var(--text) 24%, transparent); border-radius: 50%;
+  background: var(--panel); color: var(--muted);
+  font: 700 22px/1 var(--display, var(--head, inherit)); letter-spacing: -.03em;
+  transition: border-color .2s, color .2s, background-color .2s, box-shadow .3s, transform .3s cubic-bezier(.2, .9, .3, 1.4);
+}
+#lifecycle .lifecycle-tabs button:is(:hover, .is-charged) { color: var(--text); }
+#lifecycle .lifecycle-tabs button:is(:hover, .is-charged) > span { border-color: color-mix(in srgb, var(--hot) 70%, var(--panel)); color: var(--text); }
+#lifecycle .lifecycle-tabs button[aria-selected="true"] { color: var(--text); background: none; }
+#lifecycle .lifecycle-tabs button[aria-selected="true"] > span {
+  border-color: var(--hot); background: var(--hot); color: var(--button-ink, #07131f); transform: scale(1.1);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--hot) 15%, transparent), 0 0 42px color-mix(in srgb, var(--hot) 55%, transparent);
+  transition-delay: .2s;
+}
+#lifecycle .lifecycle-tabs button:focus-visible { outline: none; }
+#lifecycle .lifecycle-tabs button:focus-visible > span { outline: 2px solid var(--text); outline-offset: 7px; }
+/* The wire from the chosen terminal down to the panel. */
+.circuit-drop {
+  position: absolute; z-index: 0; left: calc(10% + var(--charge, 0) * 80% - 1px); width: 2px; height: calc(var(--wire) + 4px);
+  background: var(--hot); box-shadow: 0 0 12px color-mix(in srgb, var(--hot) 70%, transparent); transform-origin: 50% 0; pointer-events: none;
+}
+#lifecycle .lifecycle-panel {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 64px); align-content: center;
+  min-height: 206px; margin-top: var(--wire); padding: clamp(24px, 2.6vw, 40px) clamp(22px, 3vw, 48px); border-radius: 18px;
+  border-color: color-mix(in srgb, var(--hot) 38%, var(--line)); transform: none;
+  background: radial-gradient(ellipse 46% 120% at calc(10% + var(--charge, 0) * 80%) 0, color-mix(in srgb, var(--hot) 15%, transparent), transparent 72%), var(--panel-2);
+}
+#lifecycle .lifecycle-panel > :not(.lifecycle-work) { grid-column: 1; }
+#lifecycle .lifecycle-panel h3 { margin: 8px 0 6px; font-size: clamp(28px, 3vw, 46px); line-height: 1.1; }
+#lifecycle .lifecycle-panel p { margin: 0; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.55; }
+#lifecycle .lifecycle-work { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; gap: 10px; }
+#lifecycle .lifecycle-work span {
+  padding: 9px 15px; border: 1px solid color-mix(in srgb, var(--hot) 34%, var(--line)); border-radius: 10px;
+  background: color-mix(in srgb, var(--hot) 6%, transparent); color: var(--text); font: 500 15px/1.4 var(--text-font, var(--head, inherit));
+}
+.circuit-canvas { position: absolute; z-index: 2; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); pointer-events: none; }
+@media (max-width: 900px) {
+  #lifecycle .lifecycle-map { --node: 58px; --wire: 42px; }
+  #lifecycle .lifecycle-tabs button { font-size: 14px; }
+  #lifecycle .lifecycle-tabs button > span { font-size: 18px; }
+}
+@media (max-width: 650px) {
+  #lifecycle .lifecycle-map { --node: 46px; --wire: 34px; }
+  #lifecycle .lifecycle-tabs button { gap: 9px; padding: 0 1px; font-size: 12px; letter-spacing: -.03em; }
+  #lifecycle .lifecycle-tabs button > span { font-size: 15px; }
+  #lifecycle .lifecycle-panel { grid-template-columns: 1fr; min-height: 250px; }
+  #lifecycle .lifecycle-work { grid-column: 1; grid-row: auto; margin-top: 18px; gap: 8px; }
+  #lifecycle .lifecycle-work span { padding: 7px 12px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .circuit-canvas { display: none; }
+  .circuit-power, #lifecycle .lifecycle-tabs button > span { transition: none !important; }
+}
+@media (forced-colors: active) { .circuit-power, .circuit-drop { background: Highlight; } }

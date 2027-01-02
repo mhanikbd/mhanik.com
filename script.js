@@ -8,17 +8,8 @@
   const contactSection=document.getElementById('contact');
 
   const themes={
-    'editorial-warmth':{name:'Editorial Warmth',background:'#EFE7DA'},
-    'nocturne-tech':{name:'Nocturne Tech',background:'#0B1120'},
-    'classic-executive':{name:'Classic Executive',background:'#F1F5F9'},
-    'creative-studio':{name:'Creative Studio',background:'#FFFBF5'},
-    'organic-minimal':{name:'Organic Minimal',background:'#F5F2EB'},
-    'mono-editorial':{name:'Mono Editorial',background:'#F9F9FB'},
-    'bauhaus-craft':{name:'Bauhaus Craft',background:'#FBFBF9'},
-    'soft-atmosphere':{name:'Soft Atmosphere',background:'#FAF7F2'},
-    'brutalist-modern':{name:'Brutalist Modern',background:'#0D0D0D'},
-    'brutalist-nocturne':{name:'Brutalist Nocturne',background:'#0D0D0D'},
-    'electric-cobalt':{name:'Electric Cobalt',background:'#176BC2'}
+    'nocturne-tech':{name:'Dark',background:'#0B1120'},
+    light:{name:'Light',background:'#F3F7FC'}
   };
   const fonts={
     jakarta:'Plus Jakarta Sans',manrope:'Manrope',inter:'Inter Tight',
@@ -34,8 +25,9 @@
   function updateSwitchLabels(){
     const theme=themes[root.dataset.theme];
     const font=fonts[root.dataset.font];
-    themeButton.dataset.tooltip=theme.name;
-    themeButton.setAttribute('aria-label','Theme: '+theme.name+'. Switch to next theme');
+    const otherTheme=themes[nextKey(themes,root.dataset.theme)].name.toLowerCase();
+    themeButton.dataset.tooltip='Switch to '+otherTheme+' theme';
+    themeButton.setAttribute('aria-label','Switch to '+otherTheme+' theme');
     fontButton.dataset.tooltip=font;
     fontButton.setAttribute('aria-label','Font: '+font+'. Switch to next font');
     const meta=document.querySelector('meta[name="theme-color"]');
@@ -46,7 +38,6 @@
     storedTheme=localStorage.getItem('mhanik-theme-v3')||localStorage.getItem('mhanik-theme-v2');
     storedFont=localStorage.getItem('mhanik-font-v1');
   }catch(_){}
-  if(storedTheme==='light')storedTheme='classic-executive';
   if(storedTheme==='dark')storedTheme='nocturne-tech';
   root.dataset.theme=Object.hasOwn(themes,storedTheme)?storedTheme:'nocturne-tech';
   root.dataset.font=Object.hasOwn(fonts,storedFont)?storedFont:'jakarta';
@@ -362,7 +353,7 @@
     lifecycleTimer=setInterval(()=>{
       index=(index+1)%lifeButtons.length;
       lifeButtons[index].click();
-    },1000);
+    },3600);
   }
   if(lifecycleMap&&lifeButtons.length&&'IntersectionObserver' in window){
     const observer=new IntersectionObserver(entries=>{
@@ -375,6 +366,7 @@
     observer.observe(lifecycleMap);
     const takeControl=()=>{lifecycleManual=true;stopLifecyclePreview();};
     lifecycleMap.addEventListener('pointerdown',takeControl);
+    lifecycleMap.addEventListener('pointerenter',takeControl);
     lifecycleMap.addEventListener('keydown',takeControl);
     lifecycleMap.addEventListener('focusin',takeControl);
     document.addEventListener('visibilitychange',()=>document.hidden?stopLifecyclePreview():startLifecyclePreview());

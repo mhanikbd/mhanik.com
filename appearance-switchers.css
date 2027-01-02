@@ -65,3 +65,4 @@
 @media (prefers-reduced-motion: reduce) {
   .header-tools .theme-toggle::after { transition: none; }
 }
+.header-tools .theme-icon { flex: none; width: 15px; height: 15px; border: 1.5px solid var(--ink, var(--teal)); border-radius: 50%; background: linear-gradient(90deg, var(--ink, var(--teal)) 50%, transparent 50%); }

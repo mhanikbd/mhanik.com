@@ -119,3 +119,11 @@
 #about .about-author { display: grid; gap: 3px; margin-top: auto; padding-top: 17px; border-top: 1px solid color-mix(in srgb, var(--section-light) 28%, var(--line)); }
 #about .about-author-label { color: var(--accent, #00e5ff); font: 600 10px/1.4 ui-monospace, monospace; letter-spacing: .12em; }
 #about .about-author strong { font-size: 17px; color: var(--text); }
+
+/* Section glows fill the whole screen width, past the content column, so they never end in a visible line.
+   The desktop offsets match the .section-wrap side margins in styles.css and nav-collapse.css. */
+:is(#about, #products, #ai-lab).section-wrap::before { inset-inline: calc((100% - 100vw) / 2); }
+@media (min-width: 901px) {
+  :is(#about, #products, #ai-lab).section-wrap::before { inset-inline: -190px -150px; }
+  :root.nav-collapsed :is(#about, #products, #ai-lab).section-wrap::before { inset-inline-start: -76px; }
+}

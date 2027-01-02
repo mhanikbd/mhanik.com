@@ -63,6 +63,7 @@
     for (const line of heading.querySelectorAll('.hero-heading-line')) {
       renderLine(line, line.textContent, line.dataset.highlight || '');
     }
+    heading.querySelectorAll('.curtain-word').forEach((word, i) => word.style.setProperty('--word-index', i));
     heading.classList.toggle('curtain-hero', !motion.matches);
     applyFit(heading);
   }
@@ -71,22 +72,29 @@
     outgoing?.remove();
     const parent = heading.parentElement;
     const bounds = heading.getBoundingClientRect();
-    const origin = parent.getBoundingClientRect();
     const ghost = heading.cloneNode(true);
     ghost.removeAttribute('data-hero-heading');
     ghost.removeAttribute('aria-label');
     ghost.setAttribute('aria-hidden', 'true');
     ghost.inert = true;
-    ghost.classList.remove('curtain-hero');
+    ghost.classList.remove('curtain-hero', 'is-swapping');
     ghost.classList.add('hero-heading-ghost');
     Object.assign(ghost.style, {
       position: 'absolute', margin: '0', pointerEvents: 'none',
-      left: (bounds.left - origin.left) + 'px', top: (bounds.top - origin.top) + 'px',
+      left: '0', top: '0',
       width: bounds.width + 'px', height: bounds.height + 'px'
     });
     parent.append(ghost);
+    // Line the copy up with the live heading, whichever ancestor it is positioned against.
+    const placed = ghost.getBoundingClientRect();
+    ghost.style.left = (bounds.left - placed.left) + 'px';
+    ghost.style.top = (bounds.top - placed.top) + 'px';
     outgoing = ghost;
-    setTimeout(() => { ghost.remove(); if (outgoing === ghost) outgoing = null; }, 500);
+    heading.classList.add('is-swapping');
+    Promise.allSettled(ghost.getAnimations({ subtree: true }).map(animation => animation.finished)).then(() => {
+      ghost.remove();
+      if (outgoing === ghost) outgoing = null;
+    });
   };
   window.curtainHeroHeading = renderHeading;
   window.setHeroHeadingPhrases = list => { phrases = list; queueFit(); };

@@ -39,35 +39,43 @@
   display: block; height: 1.04em; line-height: 1.04; white-space: nowrap;
 }
 .hero .hero-copy, .hero .hero-main { min-width: 0; }
-.curtain-word { white-space: nowrap; }
-.hero-line-ink {
-  display: inline-block; color: var(--text);
-  background: linear-gradient(180deg, var(--text) 38%, color-mix(in srgb, #4ff8ff 72%, var(--text)) 100%);
+.hero-line-ink { display: inline-block; }
+/* Each word carries its own gradient so it can move independently.
+   The padding (cancelled by the margin) keeps descenders and blur unclipped. */
+.curtain-word {
+  display: inline-block; white-space: nowrap; color: var(--text);
+  padding: .15em .06em; margin: -.15em -.06em;
+  background: linear-gradient(180deg, var(--text) 41%, color-mix(in srgb, #4ff8ff 72%, var(--text)) 89%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.curtain-hero .hero-line-ink {
-  animation: hero-title-in .45s cubic-bezier(.2,.75,.2,1) both;
+/* Every word leaves upward, then every new word rises into its place.
+   --word-index (set in curtain-hero.js) staggers both as one wave. */
+.curtain-hero .curtain-word {
+  animation: hero-word-in .8s cubic-bezier(.22,1.18,.36,1) backwards;
+  animation-delay: calc(var(--hero-in-delay, 0s) + var(--word-index, 0) * 55ms);
 }
-@keyframes hero-title-in {
-  from { opacity: .45; transform: translateY(.2em); }
-  to { opacity: 1; transform: translateY(0); }
+.curtain-hero.is-swapping { --hero-in-delay: .42s; }
+.hero-heading-ghost { z-index: 1; }
+.hero-heading-ghost .curtain-word {
+  animation: hero-word-out .46s cubic-bezier(.5,0,.75,.4) both;
+  animation-delay: calc(var(--word-index, 0) * 35ms);
 }
-.hero-heading-ghost { z-index: 1; animation: hero-title-out .45s cubic-bezier(.4,0,.8,.3) both; }
-.hero-heading-ghost .hero-line-ink { animation: none; }
-@keyframes hero-title-out {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-.2em); }
+@keyframes hero-word-in {
+  from { opacity: 0; transform: translateY(.42em) rotate(2deg); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
 }
-.curtain-hero.is-curtain-paused .hero-line-ink, .hero-measure .hero-line-ink {
-  animation: none !important; transform: none; opacity: 1;
+@keyframes hero-word-out {
+  from { opacity: 1; transform: none; filter: blur(0); }
+  to { opacity: 0; transform: translateY(-.42em) rotate(-2deg); filter: blur(6px); }
 }
+.hero-measure .curtain-word { animation: none !important; padding-inline: 0; margin-inline: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-line-ink { animation: none !important; transform: none; opacity: 1; }
+  .curtain-word { animation: none !important; }
   .hero-heading-ghost { display: none; }
 }
 @media (forced-colors: active) {
-  .hero-line-ink { background: none; -webkit-text-fill-color: CanvasText; }
+  .curtain-word { background: none; -webkit-text-fill-color: CanvasText; }
 }
 /* Theme-aware marker behind the featured word */
 .hero-word-highlight {
@@ -75,7 +83,7 @@
   border-radius: .04em;
 }
 .hero-word-highlight {
-  color: var(--ink, var(--accent)); -webkit-text-fill-color: var(--ink, var(--accent));
+  color: var(--ink, var(--accent, #00e5ff)); -webkit-text-fill-color: var(--ink, var(--accent, #00e5ff));
 }
 @media (forced-colors: active) {
   .hero-word-highlight { background: none; text-decoration: underline; }
@@ -84,23 +92,10 @@
 @keyframes horizon-welcome-in { 0%, 100% { opacity: 0; } 25%, 70% { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) { .hero-welcome { animation: horizon-welcome-in 2s ease-in-out infinite; } }
 
-/* Keep the specialties together on larger screens. */
-.hero-positioning span {
-  background: rgba(var(--accent-rgb), .055);
-  border-color: rgba(var(--accent-rgb), .22);
-  box-shadow: 0 0 12px rgba(var(--accent-rgb), .07);
+/* What I do, in three plain labels */
+.hero-skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.hero-skills li {
+  padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px;
+  color: var(--text); font-size: 16px; font-weight: 500; line-height: 1.4;
 }
-@media (min-width: 901px) {
-  .hero-positioning {
-    flex-wrap: nowrap;
-    gap: clamp(3px, .35vw, 7px);
-  }
-  .hero-positioning span {
-    flex: 0 1 auto;
-    white-space: nowrap;
-    font-size: clamp(8px, .76vw, 12px);
-    padding: 3px clamp(3px, .35vw, 7px);
-    letter-spacing: .015em;
-  }
-  .hero-positioning i { font-size: clamp(9px, .8vw, 13px); }
-}
+@media (max-width: 650px) { .hero-skills li { padding: 5px 10px; font-size: 15px; } }

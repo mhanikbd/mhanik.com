@@ -22,7 +22,7 @@
     control.setAttribute('aria-pressed', String(paused));
     control.setAttribute('aria-label', paused ? 'Resume heading rotation' : 'Pause heading rotation');
     control.textContent = paused ? '▶ Resume headings' : 'Ⅱ Pause headings';
-    if (!paused && inView && !document.hidden) timer = setTimeout(advance, 4000);
+    if (!paused && inView && !document.hidden) timer = setTimeout(advance, 4800);
   }
   function advance() {
     window.snapshotHeroHeading?.(heading);

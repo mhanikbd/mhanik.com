@@ -1,0 +1,98 @@
+/* Footer: four stages of the work sit along a horizon; a sun marks the stage in focus. */
+@property --sun { syntax: "<number>"; inherits: true; initial-value: .875; }
+.horizon-footer {
+  --sun: .875;
+  --arc: 46px;
+  --tilt: 21deg;
+  --warm: #ffb454;
+  --link: var(--ink, var(--teal, #00e5ff));
+  position: relative; z-index: 1; overflow: hidden; overflow: clip;
+  padding: clamp(34px, 4vw, 54px) 0 20px;
+  color: var(--text);
+  transition: --sun .8s cubic-bezier(.3, .7, .2, 1);
+}
+.horizon-footer.is-rising { transition-duration: 2s; }
+.horizon-footer.is-below { --sun: 0; transition: none; }
+.horizon-footer:has(.horizon-stage:nth-child(1):is(:hover, :focus-within)) { --sun: .125; }
+.horizon-footer:has(.horizon-stage:nth-child(2):is(:hover, :focus-within)) { --sun: .375; }
+.horizon-footer:has(.horizon-stage:nth-child(3):is(:hover, :focus-within)) { --sun: .625; }
+.horizon-footer:has(.horizon-stage:nth-child(4):is(:hover, :focus-within)) { --sun: .875; }
+
+.horizon-title {
+  margin: 0 0 clamp(22px, 2.4vw, 32px); text-align: center; text-wrap: balance;
+  font-family: var(--display, var(--head, system-ui, sans-serif)); font-weight: 700;
+  font-size: clamp(25px, 2.7vw, 40px); line-height: 1.12; letter-spacing: -.035em;
+}
+
+/* The line, its lit part, the glow and the sun are all placed from --sun. */
+.horizon-line { position: relative; z-index: 1; height: var(--arc); pointer-events: none; }
+.horizon-line svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.horizon-line path { fill: none; stroke: var(--text); stroke-opacity: .22; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.horizon-line .horizon-lit { clip-path: inset(-12px calc(100% - var(--sun) * 100%) -12px 0); }
+.horizon-line .horizon-lit path { stroke: var(--link); stroke-opacity: 1; stroke-width: 2; }
+.horizon-sun {
+  position: absolute; width: 0; height: 0;
+  left: calc(var(--sun) * 100%);
+  top: calc(var(--arc) * 4 * (var(--sun) - .5) * (var(--sun) - .5));
+}
+.horizon-sun::before {
+  content: ""; position: absolute; width: 520px; height: 190px; left: -260px; bottom: 0;
+  transform: rotate(calc((var(--sun) - .5) * var(--tilt))); transform-origin: 50% 100%; /* follow the curve */
+  background: radial-gradient(ellipse 50% 100% at 50% 100%, color-mix(in srgb, var(--warm) 26%, transparent), color-mix(in srgb, var(--link) 9%, transparent) 48%, transparent 72%);
+}
+.horizon-sun::after {
+  content: ""; position: absolute; width: 16px; height: 16px; left: -8px; top: -8px; border-radius: 50%;
+  background: var(--warm); box-shadow: 0 0 0 5px color-mix(in srgb, var(--warm) 22%, transparent), 0 0 26px var(--warm);
+}
+
+.horizon-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.horizon-stage {
+  --drop: .5625;
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+  margin-top: calc(var(--arc) * (var(--drop) - 1)); padding: 20px clamp(8px, 1.2vw, 20px) 0;
+}
+.horizon-stage:is(:nth-child(2), :nth-child(3)) { --drop: .0625; }
+.horizon-stage::before {
+  content: ""; position: absolute; top: -4px; left: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%;
+  background: var(--link);
+}
+.horizon-stage h3 { margin: 0 0 4px; font-family: var(--display, var(--head, inherit)); font-size: clamp(17px, 1.35vw, 20px); font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+.horizon-stage p { margin: 0 0 6px; max-width: 27ch; color: var(--muted); font-size: 14px; line-height: 1.5; text-wrap: balance; }
+.horizon-stage a {
+  display: inline-block; padding: 4px 2px; color: var(--link); font-size: 14px; font-weight: 600; line-height: 1.4;
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--link) 38%, transparent); text-underline-offset: 4px;
+}
+.horizon-stage a::after { content: ""; position: absolute; inset: 0; }
+.horizon-stage:hover a { text-decoration-color: currentColor; }
+
+.horizon-base {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px;
+  margin-top: clamp(24px, 2.6vw, 36px); padding-top: 16px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 13px; line-height: 1.45;
+}
+.horizon-me { display: flex; align-items: center; gap: 11px; }
+.horizon-me img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: center 24%; background: #fff; }
+.horizon-me b { display: block; color: var(--text); font-size: 15px; }
+.horizon-time b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.horizon-links { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; padding: 0; list-style: none; }
+.horizon-base a { display: inline-block; padding: 6px 0; color: var(--text); }
+.horizon-base a:hover { color: var(--link); }
+.horizon-footer a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 3px; }
+
+@media (max-width: 1150px) and (min-width: 701px) {
+  .horizon-stage p, .horizon-stage a { font-size: 13px; }
+}
+@media (max-width: 700px) {
+  .horizon-footer { --arc: 26px; --tilt: 33deg; padding-bottom: 8px; }
+  .horizon-stages { grid-template-columns: 1fr; gap: 14px; padding-top: 18px; }
+  .horizon-stage { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: baseline; text-align: left; margin: 0; padding: 0; }
+  .horizon-stage::before { display: none; }
+  .horizon-stage h3 { margin: 0; }
+  .horizon-stage p { margin: 0; max-width: none; text-wrap: wrap; }
+  .horizon-stage a { grid-column: 2; padding-inline: 0; }
+  .horizon-sun::before { width: 250px; height: 110px; left: -125px; }
+  .horizon-base { gap: 8px 20px; }
+  .horizon-me, .horizon-time { flex: 1 0 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .horizon-footer { transition: none; } }
+@media (forced-colors: active) { .horizon-sun::after, .horizon-stage::before { background: CanvasText; } }
