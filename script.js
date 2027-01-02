@@ -410,15 +410,17 @@
 
   const consultationForm=document.getElementById('consultation-form');
   const formStatus=document.getElementById('form-status');
+  const currentYears=document.querySelectorAll('[data-current-year]');
   const scheduleToday=document.getElementById('schedule-today');
   let dateTimer=0;
   function updateScheduleDate(){
     clearTimeout(dateTimer);
     const now=new Date();
+    currentYears.forEach(year=>{year.textContent=String(now.getFullYear());year.dateTime=String(now.getFullYear());});
     const localDate=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
     if(scheduleToday){
       scheduleToday.dateTime=localDate;
-      scheduleToday.textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'}).format(now);
+      scheduleToday.textContent='Today, '+new Intl.DateTimeFormat(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'}).format(now);
     }
     const midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
     dateTimer=setTimeout(updateScheduleDate,Math.max(1000,midnight-now+100));

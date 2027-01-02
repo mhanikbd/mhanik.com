@@ -762,3 +762,29 @@ body:has(.scroll-cue-button:not([hidden])) .welcome-guide{bottom:76px}
   .hero-welcome .welcome-salutation, .welcome-name > span { animation: none; }
   .welcome-name::after { display: none; }
 }
+/* Recent editions from The User Insight */
+.insight-list.recent-articles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-content: start; }
+.recent-articles > h3 {
+  margin: 0 0 10px; color: var(--ink, var(--accent));
+  font: 600 11px/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase;
+}
+.recent-article { padding: 14px 0; border-top: 1px solid var(--line); }
+.recent-article:last-child { border-bottom: 1px solid var(--line); }
+.recent-article h4 { margin: 0 0 8px; color: var(--text); font: 600 15px/1.4 var(--head); }
+.recent-article a {
+  display: inline-flex; align-items: center; gap: 6px; color: var(--ink, var(--accent));
+  font: 600 12px/1.4 var(--head); text-decoration: none;
+}
+.recent-article a:hover { text-decoration: underline; }
+.recent-article a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* The header uses the same gradient and track as the page progress line. */
+.scroll-header-progress { background: var(--line); border-radius: 4px; }
+.scroll-header-progress i {
+  background: linear-gradient(90deg, var(--teal), var(--blue));
+  border-radius: 4px; box-shadow: none;
+}
+.scroll-header-progress b {
+  width: 5px; height: 5px; background: var(--blue, var(--accent));
+  box-shadow: 0 0 5px var(--teal, var(--accent));
+}

@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="assets/photos/mhanik.git.photo.png">
   <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{document.documentElement.dataset.font=localStorage.getItem('mhanik-font-v1')||'jakarta'}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=welcome-reveal-1">
+  <link rel="stylesheet" href="styles.css?v=articles-progress-1">
   <!-- New Year greeting: plays for 10 seconds, once per visit, until the end of 10 January 2027 in Dhaka.
        Preview it any time with mhanik.com/?newyear. To remove it, delete this block and new-year.js. -->
   <style>html.ny{overflow:hidden;background:#04050b}html.ny body>:not(.ny-show){visibility:hidden}</style>
@@ -42,6 +42,8 @@
   <link rel="stylesheet" href="lab-status.css?v=compact-2">
   <link rel="stylesheet" href="nav-collapse.css">
   <link rel="stylesheet" href="sticky-slider.css?v=sentence-3">
+<link rel="stylesheet" href="hero-video.css?v=3">
+<script src="hero-video.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -90,7 +92,18 @@
 </button><a class="scroll-header-cta" href="#contact" tabindex="-1">Let’s connect <span aria-hidden="true">↗</span></a></div></div></div>
 
   <main id="main">
-    <section class="hero section-wrap" id="top"><div class="hero-copy"><div class="hero-intro-top"><div class="hero-intro-row"><p class="hero-welcome"><span class="welcome-salutation">Hi, I’m</span> <b class="welcome-name"><span>Mehedi Hasan Anik</span></b></p></div><div class="hero-positioning" aria-label="Forward Deployed Engineering, AI-driven technology, and product leadership"><span>FORWARD DEPLOYED ENGINEERING</span><i aria-hidden="true">|</i><span>AI-DRIVEN TECHNOLOGY</span><i aria-hidden="true">|</i><span>PRODUCT LEADERSHIP</span></div></div><div class="hero-main"><h1>Hard problems. <br>Working tech.</h1><p class="hero-lede">From business need to live product. I&nbsp;understand the workflow and shape a solution.</p><div class="hero-actions"><a class="button button-primary" href="#work">See my work <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a></div></div><div class="hero-meta"><span><small>Now</small>Project Manager, naztech Inc</span><span><small>Field</small>Banking &amp; FinTech</span><span><small>Since</small>2018</span></div></div><div class="hero-proof hero-identity"><div class="hero-proof-head"><span class="hero-proof-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>DHAKA, BANGLADESH</span><span class="proof-status"><i></i> FDE TRANSITION · 2026</span></div><figure class="hero-portrait" id="professional-portrait"><img src="assets/photos/mehedi-hasan-anik-professional.jpg" alt="Professional portrait of Mehedi Hasan Anik seated at his desk"></figure><div class="identity-readout"><span><small>WHO_AM_I</small><b>Mehedi Hasan Anik</b></span><span><small>CURRENT_ROLE</small><b>Project Manager</b></span><span><small>OPERATING_RANGE</small><b>Business → Engineering → Delivery</b></span></div></div></section>
+    <section class="hero section-wrap" id="top"><div class="hero-copy"><div class="hero-intro-top"><div class="hero-intro-row"><p class="hero-welcome"><span class="welcome-salutation">Hi, I’m</span> <b class="welcome-name"><span>Mehedi Hasan Anik</span></b></p></div><div class="hero-positioning" aria-label="Forward Deployed Engineering, AI-driven technology, and product leadership"><span>FORWARD DEPLOYED ENGINEERING</span><i aria-hidden="true">|</i><span>AI-DRIVEN TECHNOLOGY</span><i aria-hidden="true">|</i><span>PRODUCT LEADERSHIP</span></div></div><div class="hero-main"><h1>Hard problems. <br>Working tech.</h1><p class="hero-lede">From business need to live product. I&nbsp;understand the workflow and shape a solution.</p><div class="hero-actions"><a class="button button-primary" href="#work">See my work <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a></div></div><div class="hero-meta"><span><small>Now</small>Project Manager, naztech Inc</span><span><small>Field</small>Banking &amp; FinTech</span><span><small>Since</small>2018</span></div></div><div class="hero-proof hero-identity"><div class="hero-proof-head"><span class="hero-proof-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>DHAKA, BANGLADESH</span><span class="proof-status"><i></i> FDE TRANSITION · <time data-current-year datetime="2026">2026</time></span></div><figure class="hero-portrait has-video" id="professional-portrait">
+  <video class="hero-video" id="hero-video" playsinline muted autoplay preload="metadata" controls poster="assets/photos/mehedi-hasan-anik-professional.jpg" aria-label="Message for business leaders about the future of banking">
+    <source src="assets/videos/banking-leaders-message.mp4" type="video/mp4">
+    Your browser does not support video playback.
+  </video>
+  <img class="hero-video-poster" src="assets/photos/mehedi-hasan-anik-professional.jpg" alt="Professional portrait of Mehedi Hasan Anik">
+  <div class="hero-video-controls" hidden>
+      <button class="hero-video-button" type="button" data-video-play aria-label="Pause video"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+    <input class="hero-video-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Video progress">
+      <button class="hero-video-button" type="button" data-video-sound aria-label="Enable sound"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+  </div>
+</figure><div class="identity-readout"><span><small>WHO_AM_I</small><b>Mehedi Hasan Anik</b></span><span><small>CURRENT_ROLE</small><b>Project Manager</b></span><span><small>OPERATING_RANGE</small><b>Business → Engineering → Delivery</b></span></div></div></section>
 
     <section class="section section-wrap about-section" id="about"><div class="section-heading"><div class="eyebrow">01 / ABOUT</div><h2>Built ground up.</h2><p class="section-intro">A path from hands-on development to business analysis and enterprise delivery.</p></div><div class="about-grid"><div class="about-intro">
   <p class="large-copy">I began my career building web applications, then moved into business analysis and solution design. That hands-on foundation helps me connect business goals with the realities of engineering and delivery.</p>
@@ -282,7 +295,22 @@
         </div>
       </section>
 
-    <section class="insights-section section-wrap" id="insights"><div class="insights-mark" aria-hidden="true">08</div><div class="insights-main"><div class="eyebrow">08 / THE USER INSIGHT</div><h2>Product, decoded.</h2><p>My newsletter on user-centered product design.</p><article class="newsletter-card" aria-label="The User Insight newsletter preview"><div class="newsletter-card-top"><div class="newsletter-brand"><span class="newsletter-brand-tile"><img src="assets/profile/the-user-insight-logo.png" alt="The User Insight logo"></span></div><span class="newsletter-type"><span aria-hidden="true">▣</span> NEWSLETTER</span></div><h3>The User Insight</h3><div class="newsletter-card-bottom"><div class="newsletter-author"><img src="assets/photos/mehedi-hasan-anik-professional.jpg" alt=""><div><b>By MD MEHEDI HASAN ANIK</b><span>Project Manager | Strategic Project Lead – Banking Solutions</span></div></div><a class="button button-primary insight-explore" href="https://www.linkedin.com/newsletters/the-user-insight-7203649550283153408/" target="_blank" rel="noopener noreferrer">Explore <span aria-hidden="true">↗</span></a></div></article></div><div class="insight-list" aria-label="Newsletter topics"><div><span>TOPIC</span><b>Product decisions</b></div><div><span>TOPIC</span><b>Banking technology</b></div><div><span>TOPIC</span><b>AI in development</b></div></div></section>
+    <section class="insights-section section-wrap" id="insights"><div class="insights-mark" aria-hidden="true">08</div><div class="insights-main"><div class="eyebrow">08 / THE USER INSIGHT</div><h2>Product, decoded.</h2><p>My newsletter on user-centered product design.</p><article class="newsletter-card" aria-label="The User Insight newsletter preview"><div class="newsletter-card-top"><div class="newsletter-brand"><span class="newsletter-brand-tile"><img src="assets/profile/the-user-insight-logo.png" alt="The User Insight logo"></span></div><span class="newsletter-type"><span aria-hidden="true">▣</span> NEWSLETTER</span></div><h3>The User Insight</h3><div class="newsletter-card-bottom"><div class="newsletter-author"><img src="assets/photos/mehedi-hasan-anik-professional.jpg" alt=""><div><b>By MD MEHEDI HASAN ANIK</b><span>Project Manager | Strategic Project Lead – Banking Solutions</span></div></div><a class="button button-primary insight-explore" href="https://www.linkedin.com/newsletters/the-user-insight-7203649550283153408/" target="_blank" rel="noopener noreferrer">Explore <span aria-hidden="true">↗</span></a></div></article></div><div class="insight-list recent-articles" aria-labelledby="recent-articles-title">
+        <h3 id="recent-articles-title">Recent articles</h3>
+        <article class="recent-article">
+          <h4>The New Tech Team Productivity Paradox: Easier Days, Harder Problems in 2026</h4>
+          <a href="https://www.linkedin.com/pulse/new-tech-team-productivity-paradox-easier-days-harder-anik-ftcic" target="_blank" rel="noopener noreferrer" aria-label="Read more about The New Tech Team Productivity Paradox">Read more <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="recent-article">
+          <h4>📱 How I Turn Your Vision into a Digital Product</h4>
+          <a href="https://www.linkedin.com/pulse/how-i-turn-your-vision-digital-product-md-mehedi-hasan-anik-ba40c" target="_blank" rel="noopener noreferrer" aria-label="Read more about How I Turn Your Vision into a Digital Product">Read more <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="recent-article">
+          <h4>What’s the Real Challenge? Day 1 of Design Thinking</h4>
+          <a href="https://www.linkedin.com/pulse/whats-real-challenge-day-1-design-thinking-md-mehedi-hasan-anik-ss0jc" target="_blank" rel="noopener noreferrer" aria-label="Read more about What’s the Real Challenge?">Read more <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
 
     <section class="contact-section consultation-section" id="contact"><div class="section-wrap consultation-wrap"><div class="consultation-intro"><div class="eyebrow">09 / CONTACT</div><h2>Let’s talk.</h2><p>Tell me what you’re working on.</p><div class="social-connect"><div class="social-connect-label"><div class="eyebrow">FIND ME ONLINE</div></div><div class="social-links" aria-label="Social profiles">
         <a class="social-link" href="https://api.whatsapp.com/message/TAH5DUM3T7O2I1?autoload=1&amp;app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><span class="social-icon whatsapp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.5-4.7a8.5 8.5 0 1 1 16-4.1Z"/><path d="M8.7 8.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2.1 1.9.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.7 1.5-.5.4-1.2.7-2 .5-1-.2-2.3-.8-3.5-1.9-1.4-1.3-2.3-2.8-2.5-3.9-.2-.9.1-1.5.5-1.9Z"/></svg></span><span>WhatsApp</span><b aria-hidden="true">↗</b></a>
@@ -312,7 +340,7 @@
     </div></section>
   </main>
   <footer class="site-footer section-wrap"><a class="brand" href="#top"><img class="brand-photo" src="assets/photos/mhanik.git.photo.png" alt=""><span>MEHEDI HASAN ANIK</span></a><span class="footer-stream"><span class="footer-stream-accessible">Turning ideas into technology. Transforming technology into impact.</span><span id="footer-stream-text" aria-hidden="true">Turning ideas into technology. Transforming technology into impact.</span></span><a href="https://github.com/mhanikbd" target="_blank" rel="noreferrer">GITHUB ↗</a><span>© <span id="year">2026</span> · DHAKA, BANGLADESH</span><a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
-  <script src="script.js?v=header-progress-1" defer></script>
+  <script src="script.js?v=dynamic-year-1" defer></script>
   <script src="competencies.js?v=hover-levels-1" defer></script>
   <script src="section-lighting.js?v=products-1" defer></script>
   <script src="nav-collapse.js" defer></script>
