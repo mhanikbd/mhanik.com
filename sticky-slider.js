@@ -8,14 +8,31 @@
   const pause = header?.querySelector('.ticker-pause');
   if (!header || !current || !profile || !ticker || !runner || !accessible || !pause) return;
   const headlines = [
-    'FORWARD DEPLOYED ENGINEERING',
-    'AI-DRIVEN TECHNOLOGY',
-    'Built ground up · PRODUCT LEADERSHIP',
-    'Builder to leader.',
-    'Consulting Forward Deployed Engineering & Transformation',
-    'Let’s talk an idea that becomes an UNICORN.',
-    'You are just one click away to start a conversation...'
+    'Forward deployed engineering',
+    'AI-driven technology',
+    'Built from the ground up in product leadership',
+    'Builder to leader',
+    'Consulting in forward deployed engineering and transformation',
+    'Let’s talk about an idea that becomes a unicorn',
+    'You are just one click away from starting a conversation'
   ];
+  const highlightWords = /\b(?:engineering|AI|technology|product|leadership|leader|transformation|unicorn|conversation)\b/gi;
+  function renderHeadline(phrase, length) {
+    const fragment = document.createDocumentFragment();
+    let cursor = 0;
+    for (const match of phrase.matchAll(highlightWords)) {
+      if (match.index >= length) break;
+      fragment.append(phrase.slice(cursor, match.index));
+      const emphasis = document.createElement('span');
+      emphasis.className = 'ticker-emphasis';
+      const end = Math.min(match.index + match[0].length, length);
+      emphasis.textContent = phrase.slice(match.index, end);
+      fragment.append(emphasis);
+      cursor = end;
+    }
+    fragment.append(phrase.slice(cursor, length));
+    runner.replaceChildren(fragment);
+  }
   const compact = matchMedia('(max-width: 650px)');
   const shortHeadlines = headlines.flatMap(phrase => {
     const parts = [];
@@ -55,7 +72,7 @@
     function stream() {
       if (mode !== 'headlines' || paused || document.hidden) return;
       position++;
-      runner.textContent = phrase.slice(0, position);
+      renderHeadline(phrase, position);
       if (position < phrase.length) {
         typeTimer = setTimeout(stream, 48);
       } else {

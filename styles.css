@@ -723,3 +723,42 @@ body:has(.scroll-cue-button:not([hidden])) .welcome-guide{bottom:76px}
   .scroll-header-progress { background: CanvasText; }
   .scroll-header-progress i, .scroll-header-progress b { background: Highlight; }
 }
+/* A one-time, readable introduction */
+.hero-welcome { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45em; }
+.hero-welcome .welcome-salutation { animation: welcome-fade-in .45s ease-out both; }
+.hero-welcome .welcome-name {
+  position: relative;
+  display: inline-block;
+  color: var(--ink, var(--accent));
+  font-weight: 700;
+  letter-spacing: .015em;
+}
+.welcome-name > span {
+  display: inline-block;
+  animation: welcome-name-reveal 1.25s steps(17, end) .35s both;
+}
+.welcome-name::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 18%;
+  height: 70%;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), .55);
+  animation: welcome-caret .9s step-end 1.6s 2 both;
+}
+@keyframes welcome-name-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes welcome-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes welcome-caret {
+  0%, 100% { opacity: 0; }
+  25%, 75% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-welcome .welcome-salutation, .welcome-name > span { animation: none; }
+  .welcome-name::after { display: none; }
+}
