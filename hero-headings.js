@@ -4,18 +4,22 @@
   if (!heading || !control) return;
   const lines = [...heading.querySelectorAll('.hero-heading-line')];
   const phrases = [
-    ['Hard problems.', 'Working tech.'],
-    ['From insight.', 'To impact.'],
-    ['Clear vision.', 'Smarter systems.'],
-    ['AML & CFT', 'Unified compliance']
+    { lines: ['Business vision.', 'Engineering impact.'], highlight: ['', 'impact'] },
+    { lines: ['From discovery to delivery.', 'Built around real needs.'], highlight: ['delivery', ''] },
+    { lines: ['Human insight.', 'Intelligent technology.'], highlight: ['', 'technology'] },
+    { lines: ['Smarter banking.', 'Unified compliance.'], highlight: ['banking', ''] },
+    { lines: ['Product thinking.', 'Enterprise execution.'], highlight: ['', 'execution'] }
   ];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0, timer = 0, inView = true, paused = motion.matches;
   function stop() { clearInterval(timer); timer = 0; }
   function advance() {
     index = (index + 1) % phrases.length;
-    lines.forEach((line, i) => { line.textContent = phrases[index][i]; });
-    heading.setAttribute('aria-label', phrases[index].join(' '));
+    lines.forEach((line, i) => {
+      line.textContent = phrases[index].lines[i];
+      line.dataset.highlight = phrases[index].highlight[i];
+    });
+    heading.setAttribute('aria-label', phrases[index].lines.join(' '));
     window.curtainHeroHeading?.(heading);
   }
   function sync() {

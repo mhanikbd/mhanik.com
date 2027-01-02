@@ -61,3 +61,18 @@
 .curtain-hero.is-curtain-paused .curtain-glyph {
   animation: none; transform: none; opacity: 1; filter: none;
 }
+/* Keep each hero phrase on its authored two lines. */
+.hero h1.hero-two-line { width: 100%; max-width: 100%; }
+.hero-two-line .hero-heading-line { white-space: nowrap; }
+.hero .hero-copy, .hero .hero-main { min-width: 0; }
+/* Theme-aware marker behind the featured word */
+.hero-word-highlight {
+  background: linear-gradient(transparent 65%, color-mix(in srgb, var(--accent) 38%, transparent) 65%);
+  border-radius: .04em;
+}
+.hero-word-highlight .curtain-glyph {
+  --curtain-ink: var(--ink, var(--accent));
+}
+@media (forced-colors: active) {
+  .hero-word-highlight { background: none; text-decoration: underline; }
+}
