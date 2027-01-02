@@ -65,7 +65,21 @@
   frame.classList.add('video-enhanced');
   video.controls = false;
   controls.hidden = false;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { video.autoplay = false; video.pause(); }
+  // Audible autoplay is subject to the visitor's browser permissions.
+  // Fall back to muted playback when the browser requires a gesture.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.pause();
+  } else {
+    video.muted = false;
+    video.volume = 1;
+    video.play().catch(error => {
+      if (error.name === 'NotAllowedError') {
+        video.muted = true;
+        video.play().catch(sync);
+      }
+      sync();
+    });
+  }
   sync();
   updateProgress();
 })();
