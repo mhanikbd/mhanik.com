@@ -4,23 +4,35 @@
   const profile = header?.querySelector('[data-sticky-mode="profile"]');
   const ticker = header?.querySelector('[data-sticky-mode="headlines"]');
   const runner = header?.querySelector('.ticker-headline');
-  const windowEl = header?.querySelector('.ticker-window');
+  const accessible = header?.querySelector('.ticker-accessible');
   const pause = header?.querySelector('.ticker-pause');
-  if (!header || !current || !profile || !ticker || !runner || !windowEl || !pause) return;
+  if (!header || !current || !profile || !ticker || !runner || !accessible || !pause) return;
   const headlines = [
     'FORWARD DEPLOYED ENGINEERING',
     'AI-DRIVEN TECHNOLOGY',
     'Built ground up · PRODUCT LEADERSHIP',
     'Builder to leader.',
     'Consulting Forward Deployed Engineering & Transformation',
-    'Let’s talk an idea that becomes an UNICORN. You are just one click away to start a conversation...'
+    'Let’s talk an idea that becomes an UNICORN.',
+    'You are just one click away to start a conversation...'
   ];
+  const compact = matchMedia('(max-width: 650px)');
+  const shortHeadlines = headlines.flatMap(phrase => {
+    const parts = [];
+    let part = '';
+    for (const word of phrase.split(' ')) {
+      if (part && (part + ' ' + word).length > 24) { parts.push(part); part = ''; }
+      part = part ? part + ' ' + word : word;
+    }
+    if (part) parts.push(part);
+    return parts;
+  });
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = motion.matches, started = false, index = 0, slideTimer = 0, idleTimer = 0, animation = null;
-  let mode = 'current';
+  let paused = motion.matches, started = false, index = 0;
+  let slideTimer = 0, typeTimer = 0, idleTimer = 0, mode = 'current';
   function stopSlide() {
     clearTimeout(slideTimer);
-    if (animation) { animation.cancel(); animation = null; }
+    clearTimeout(typeTimer);
   }
   function setMode(next) {
     stopSlide();
@@ -33,16 +45,25 @@
   function headline() {
     if (paused || document.hidden || !started) return;
     setMode('headlines');
-    runner.textContent = headlines[index];
-    index = (index + 1) % headlines.length;
-    const width = windowEl.clientWidth;
-    if (!motion.matches && runner.animate) {
-      animation = runner.animate([
-        {transform: 'translate(' + width + 'px, -50%)'},
-        {transform: 'translate(-100%, -50%)'}
-      ], {duration: 3000, easing: 'linear', fill: 'forwards'});
+    const phrases = compact.matches ? shortHeadlines : headlines;
+    const phrase = phrases[index % phrases.length];
+    index = (index + 1) % phrases.length;
+    accessible.textContent = phrase;
+    runner.textContent = '';
+    runner.classList.remove('is-complete');
+    let position = 0;
+    function stream() {
+      if (mode !== 'headlines' || paused || document.hidden) return;
+      position++;
+      runner.textContent = phrase.slice(0, position);
+      if (position < phrase.length) {
+        typeTimer = setTimeout(stream, 48);
+      } else {
+        runner.classList.add('is-complete');
+        slideTimer = setTimeout(headline, 2800);
+      }
     }
-    slideTimer = setTimeout(headline, 3000);
+    stream();
   }
   function rest() {
     if (paused || document.hidden || !started) return;

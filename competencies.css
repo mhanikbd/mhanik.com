@@ -46,3 +46,10 @@
   .competency-card .competency-tag { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .competency-score, .competency-tag { transition: none; } }
+/* Match the transparent page surface used by The User Insight. */
+.competencies.section-wrap {
+  background: transparent;
+  border-top: 0;
+  margin-block: 0;
+  padding-block: clamp(64px, 10svh, 112px);
+}
