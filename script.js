@@ -238,13 +238,15 @@
     setCurrentNavigation(current);
   }
 
+  const compactMobile=matchMedia('(max-width: 900px)');
   function syncCompactHeader(){
     // The bar's button leads to the contact section, so it steps aside there and leaves room for the form
-    const visible=window.scrollY>96&&contactSection.getBoundingClientRect().top>180;
+    const visible=compactMobile.matches||(window.scrollY>96&&contactSection.getBoundingClientRect().top>180);
     compactHeader.classList.toggle('is-visible',visible);
     compactHeader.setAttribute('aria-hidden',String(!visible));
     compactCta.tabIndex=visible?0:-1;
   }
+  compactMobile.addEventListener('change',syncCompactHeader);
   function queueNavigationUpdate(){
     syncCompactHeader();
     if(scrollFrame)return;

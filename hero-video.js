@@ -33,8 +33,15 @@
   }
   function start() { video.play().catch(sync); }
   play.addEventListener('click', () => {
-    if (video.paused || video.ended) { if (video.ended) video.currentTime = 0; start(); }
-    else video.pause();
+    if (video.paused || video.ended) {
+      video.muted = false;
+      video.volume = 1;
+      video.currentTime = 0;
+      updateProgress();
+      start();
+    } else {
+      video.pause();
+    }
   });
   sound.addEventListener('click', () => {
     if (video.muted || video.volume === 0) {

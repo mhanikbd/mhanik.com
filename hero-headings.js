@@ -10,6 +10,7 @@
     { lines: ['Smarter banking.', 'Unified compliance.'], highlight: ['banking', ''] },
     { lines: ['Product thinking.', 'Enterprise execution.'], highlight: ['', 'execution'] }
   ];
+  window.setHeroHeadingPhrases?.(phrases);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0, timer = 0, inView = true, paused = motion.matches;
   function stop() { clearInterval(timer); timer = 0; }

@@ -54,10 +54,7 @@
 @media (forced-colors: active) {
   .curtain-glyph { background: none; -webkit-text-fill-color: CanvasText; }
 }
-/* Letter masks lose pair kerning, so tighten desktop tracking slightly. */
-@media (min-width: 901px) {
-  .hero h1.curtain-hero { letter-spacing: calc(var(--display-track, -.045em) - .025em); }
-}
+
 .curtain-hero.is-curtain-paused .curtain-glyph {
   animation: none; transform: none; opacity: 1; filter: none;
 }
@@ -76,3 +73,16 @@
 @media (forced-colors: active) {
   .hero-word-highlight { background: none; text-decoration: underline; }
 }
+/* Share the section-heading type system with the hero and its moving letters. */
+.hero h1[data-hero-heading], .hero h1[data-hero-heading] .curtain-glyph {
+  font-family: var(--display, system-ui, sans-serif);
+  font-weight: var(--display-weight, 800);
+}
+.hero h1[data-hero-heading] { letter-spacing: var(--display-track); }
+.hero h1[data-hero-heading] .curtain-glyph { letter-spacing: inherit; }
+/* Reserve the same two-line space throughout a rotation. */
+.hero h1.hero-two-line .hero-heading-line {
+  display: block; height: 1.04em; line-height: 1.04; white-space: nowrap;
+}
+.hero-measure .curtain-glyph { animation: none !important; transform: none !important; opacity: 1 !important; }
+.hero h1.hero-two-line { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
