@@ -1,0 +1,63 @@
+/* Masked word reveals for the hero and section titles */
+.reveal-word {
+  display: inline-block; overflow: hidden; vertical-align: baseline;
+  padding-block: .08em; margin-block: -.08em;
+}
+.reveal-word-inner { display: inline-block; transform: translateY(110%); }
+.reveal-active .reveal-word-inner {
+  animation: masked-word-reveal 1.1s cubic-bezier(.2,.75,.2,1) var(--reveal-delay, 0s) both;
+}
+.reveal-quick .reveal-word-inner { animation-duration: .48s; }
+@keyframes masked-word-reveal {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-word-inner { animation: none !important; transform: none; }
+}
+/* Paint the heading on each moving word so clipping stays visible in browsers. */
+.reveal-word-inner {
+  background: var(--heading, none);
+  -webkit-background-clip: text; background-clip: text;
+  color: var(--text); -webkit-text-fill-color: var(--text);
+}
+@supports (background-clip: text) {
+  .reveal-word-inner { color: transparent; -webkit-text-fill-color: transparent; }
+}
+@media (forced-colors: active) {
+  .reveal-word-inner { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
+}
+/* Curtain-call lettering for the rotating hero */
+.curtain-hero { --curtain-ink: var(--text); --curtain-accent: #4ff8ff; }
+.curtain-word { display: inline-block; white-space: nowrap; }
+.curtain-mask {
+  display: inline-block; overflow: hidden; vertical-align: baseline;
+  padding-block: .08em; margin-block: -.08em;
+}
+.curtain-glyph {
+  display: inline-block; color: var(--curtain-ink);
+  background: linear-gradient(180deg, var(--curtain-ink) 38%, color-mix(in srgb, var(--curtain-accent) 72%, var(--curtain-ink)) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hero-curtain-rise 3.6s cubic-bezier(.76, 0, .24, 1) both;
+  animation-delay: calc(var(--i) * .012s);
+}
+@keyframes hero-curtain-rise {
+  0%, 6% { transform: translateY(115%) rotate(3deg); opacity: 0; filter: blur(3px); }
+  12% { opacity: 1; filter: blur(0); }
+  26%, 72% { transform: translateY(0) rotate(0); opacity: 1; filter: blur(0); }
+  84%, 100% { transform: translateY(-115%) rotate(-3deg); opacity: 0; filter: blur(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .curtain-glyph { animation: none; transform: none; opacity: 1; filter: none; }
+}
+@media (forced-colors: active) {
+  .curtain-glyph { background: none; -webkit-text-fill-color: CanvasText; }
+}
+/* Letter masks lose pair kerning, so tighten desktop tracking slightly. */
+@media (min-width: 901px) {
+  .hero h1.curtain-hero { letter-spacing: calc(var(--display-track, -.045em) - .025em); }
+}
+.curtain-hero.is-curtain-paused .curtain-glyph {
+  animation: none; transform: none; opacity: 1; filter: none;
+}

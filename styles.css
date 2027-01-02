@@ -788,3 +788,13 @@ body:has(.scroll-cue-button:not([hidden])) .welcome-guide{bottom:76px}
   width: 5px; height: 5px; background: var(--blue, var(--accent));
   box-shadow: 0 0 5px var(--teal, var(--accent));
 }
+/* Rotating hero headline */
+.hero-heading-line { display: block; }
+.hero-heading-control {
+  display: inline-flex; align-items: center; padding: 2px 0; margin: 0 0 10px;
+  border: 0; background: transparent; color: var(--muted);
+  font: 500 11px/1.4 var(--mono); cursor: pointer;
+}
+.hero-heading-control[hidden] { display: none; }
+.hero-heading-control:hover, .hero-heading-control:focus-visible { color: var(--ink, var(--accent)); }
+.hero-heading-control:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
